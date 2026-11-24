@@ -1,0 +1,19 @@
+# CajuVision — dependências principais (compartilhadas entre ambiente local e Google Colab)
+#
+# Versões fixadas para coincidir com o runtime Google Colab 2026.10 (Python 3.13, TensorFlow 2.21.0),
+# conforme a FAQ oficial de runtimes do Colab e o pip-freeze de googlecolab/backend-info no commit
+# 92a2364a (2026-10-02). Disponibilidade verificada no PyPI em 2026-11-24: todas possuem wheel para
+# Windows + CPython 3.13 (cp313-win_amd64) ou wheel universal (py3-none-any); nenhuma está "yanked".
+# Resolução conjunta validada com `pip install --dry-run` e `pip check` no ambiente local.
+#
+# No Colab 2026.10 esta instalação deve ser um no-op. Dependências transitivas não são fixadas aqui;
+# as versões efetivas são registradas nos metadados de cada modelo e em docs/METHODOLOGY.md.
+tensorflow==2.21.0
+keras==3.13.2
+numpy==2.1.3
+pandas==2.2.3
+scikit-learn==1.6.1
+matplotlib==3.10.0
+pillow==11.3.0
+PyYAML==6.0.3
+pytest==8.4.2

@@ -1,0 +1,30 @@
+# ---------------------------------------------------------------------------
+# CajuVision — arquivos que NÃO devem ser versionados.
+# Lembrete: o .gitignore não remove arquivos já versionados nem elimina
+# obrigações de licença (ver docs/THIRD_PARTY_NOTICES.md).
+# ---------------------------------------------------------------------------
+
+# Ambiente Python local
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Biblioteca local de referências: material de terceiros, apenas para consulta.
+# O catálogo rastreável fica versionado em docs/REFERENCES.md.
+referencias/
+
+# Imagens do dataset e derivados pesados (recuperáveis pelo procedimento documentado).
+# dados/manifest.csv continua versionado.
+dados/brutos/
+dados/cache/
+
+# Pesos de modelos: distribuídos separadamente, com SHA-256 registrado.
+# Os metadados JSON de cada modelo (modelos/*.json) continuam versionados.
+modelos/*.keras
+modelos/*.h5
+
+# Configurações locais de ferramentas e segredos
+.claude/settings.local.json
+.env

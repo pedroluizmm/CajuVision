@@ -1,0 +1,14 @@
+# CajuVision — normalização de finais de linha (Windows local × Google Colab/Linux).
+# Arquivos de texto são versionados e extraídos com LF, independentemente de core.autocrlf.
+# Isso mantém estável o SHA-256 de arquivos versionados, como dados/manifest.csv.
+* text=auto eol=lf
+
+# Binários: nunca converter.
+*.pdf   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.keras binary
+*.h5    binary
+*.npy   binary
+*.npz   binary

@@ -1,0 +1,4 @@
+comparação (A × B),arquivos A,hashes únicos A,arquivos B,hashes únicos B,hashes únicos em comum,arquivos de B com cópia em A,% de B (denominador: arquivos B),coincidências com classe divergente
+aumentado_treino × aumentado_teste,18910,18909,6901,6901,1665,1665,24.13,0
+raw × aumentado_treino,6549,6548,18910,18909,4144,4144,21.91,0
+raw × aumentado_teste,6549,6548,6901,6901,1268,1268,18.37,0

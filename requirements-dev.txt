@@ -1,0 +1,5 @@
+# CajuVision — dependências apenas do ambiente LOCAL de desenvolvimento.
+# Não instale este arquivo no Google Colab: o Colab já fornece seu próprio kernel Jupyter,
+# e substituí-lo pode quebrar o runtime.
+-r requirements.txt
+ipykernel==7.4.0  # kernel do notebook no VS Code/Jupyter usando o .venv

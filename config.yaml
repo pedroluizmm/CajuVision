@@ -1,0 +1,94 @@
+# CajuVision — configuração compartilhada (notebook, módulos de src/ e testes).
+# Contém apenas parâmetros verificados e aprovados. Hiperparâmetros de treino, resolução de entrada
+# e critérios de seleção serão adicionados após aprovação (docs/METHODOLOGY.md §8).
+# Caminhos são relativos à raiz do repositório.
+
+semente: 42  # plano do projeto, p.8
+
+dados:
+  fonte:  # docs/REFERENCES.md R01 — metadados verificados em 2026-11-24
+    nome: "CCMT — Dataset for Crop Pest and Disease Detection"
+    repositorio: "Mendeley Data"
+    dataset_id: "bwh3zbpkpv"
+    versao: 1
+    doi: "10.17632/bwh3zbpkpv.1"
+    licenca: "CC BY 4.0"
+    api_dataset: "https://data.mendeley.com/public-api/datasets/bwh3zbpkpv"
+    api_pastas: "https://data.mendeley.com/public-api/datasets/bwh3zbpkpv/folders/1"
+    # Impressão digital da listagem completa (130.472 arquivos); método em docs/METHODOLOGY.md §4.1
+    digest_listagem_canonica: "bfc1ff6d18ffce62e8c090b62a6c317a730ca608c0494b4d55f51402a5d1a50c"
+    subconjunto: "Raw Data/CCMT Dataset/Cashew"  # único subconjunto usado na V1 (D-001)
+    total_arquivos_subconjunto: 6549
+    contagens_esperadas:  # por pasta original, segundo os metadados (a conferir após o download)
+      anthracnose: 1729
+      gumosis: 392
+      healthy: 1368
+      "leaf miner": 1378
+      "red rust": 1682
+
+  caminhos:
+    brutos: "dados/brutos"            # ignorado pelo Git
+    manifesto: "dados/manifest.csv"   # versionado
+    metadados_ccmt: "referencias/datasets_documentacao/ccmt"  # cópia local, ignorada pelo Git
+
+  # SHA-256 do manifesto congelado (Fase 2, 2026-11-24). O notebook regenera a divisão e exige igualdade
+  # byte a byte; qualquer mudança na divisão exige aprovação e atualização deste valor.
+  manifesto_sha256: "8b182a8c6877ab160fefd4cf3b7c981c5973341de6c3991668f3423c7be07f43"
+
+  split:  # D-005 — agrupado e estratificado; proporções iniciais
+    treino: 0.70
+    validacao: 0.15
+    teste: 0.15
+
+classes:
+  # Ordem canônica (alfabética): define o índice de saída de todos os modelos.
+  ordem: [anthracnose, gummosis, healthy, leaf_miner, red_rust]
+  # Pasta original no CCMT -> rótulo canônico (D-021: a grafia "gumosis" da fonte é preservada aqui).
+  mapeamento_original:
+    anthracnose: anthracnose
+    gumosis: gummosis
+    healthy: healthy
+    "leaf miner": leaf_miner
+    "red rust": red_rust
+  # Nomes para exibição (plano, p.4). Equivalência agronômica regional de "Gomose" ainda a verificar (L-05).
+  rotulos_pt:
+    anthracnose: "Antracnose"
+    gummosis: "Gomose"
+    healthy: "Saudável"
+    leaf_miner: "Minador das folhas"
+    red_rust: "Ferrugem-vermelha"
+
+auditoria:
+  # Critério de agrupamento (D-030, docs/METHODOLOGY.md §4.8). Calibrado com inspeção visual
+  # (resultados/auditoria/inspecao_visual.csv) e controles estatísticos; aguarda revisão.
+  limite_exploracao: 20            # pHash-D4 (bits): pares até este limite são listados para análise
+  limite_candidatos_correlacao: 10 # pHash-D4 máximo para calcular a correlação de detalhes
+  limite_correlacao: 0.8           # correlação de detalhes ≥ este valor → mesma fotografia (qualquer posição)
+  vizinhanca_sequencial:           # Δ do número do arquivo (mesma pasta) → pHash-D4 máximo para recaptura
+    1: 14
+    2: 6
+  detalhe_lado: 64                 # imagem de detalhes: cinza 64×64 menos desfoque de caixa
+  detalhe_raio: 3
+
+visual:
+  # Identidade visual do CajuVision (cores definidas pelo responsável).
+  marca:
+    verde_profundo: "#195344"
+    verde_folha: "#79A344"
+    amarelo_caju: "#F5AD36"
+    vermelho_caju: "#D7263D"
+    marrom: "#9B806A"
+    fundo_claro: "#F7F4EA"
+  # Tokens dos gráficos (docs/METHODOLOGY.md §4.9). As 5 cores da marca reprovam como paleta categórica
+  # de 5 classes (validador da skill dataviz); por isso as classes são identificadas por eixo e painéis,
+  # não por cor. Derivados mantêm o matiz da marca e ajustam só luminosidade/croma em OKLCH.
+  superficie: "#F7F4EA"          # fundo_claro
+  texto: "#195344"               # verde_profundo; contraste 8,08:1 sobre a superfície
+  grade: "#E1DED4"               # OKLCH(0,90; 0,014; 93°): um passo abaixo da superfície
+  serie_unica: "#00785C"         # verde_profundo com L=0,50 e C=0,12 (matiz 172,5° preservado)
+  destaque_problema: "#D7263D"   # vermelho_caju: exclusões/conflitos, sempre com rótulo
+  de_enfase: "#9B806A"           # marrom: referências e elementos secundários
+  conjuntos:                     # validate_palette.js --pairs all: ALL CHECKS PASS (amarelo com contraste 2:1 → rótulos/tabela)
+    treino: "#00785C"
+    validacao: "#E8A125"         # amarelo_caju com L=0,76 (matiz 75° preservado)
+    teste: "#A05B0F"             # marrom com L=0,54 e C=0,12 (matiz 61° preservado)

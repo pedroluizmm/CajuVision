@@ -28,7 +28,7 @@ Sumário: [1. Dataset principal](#1-dataset-principal) · [2. Projetos e aplica�
 - **Licença:** CC BY 4.0 (campo `data_licence` da API).
 - **Finalidade:** dataset principal da V1 — somente o subconjunto `Raw Data/CCMT Dataset/Cashew`.
 - **Contribuição metodológica:** 6.549 imagens de cajueiro em 5 pastas (`anthracnose` 1.729, `gumosis` 392, `healthy` 1.368, `leaf miner` 1.378, `red rust` 1.682), com SHA-256 por arquivo nos metadados, o que permite download seletivo verificável.
-- **Limitações:** coleta só em Gana (out–dez/2022); imagens já recortadas e reduzidas pelos autores; sem identificadores de planta ou propriedade; sem classe de oídio; o split oficial "CCMT Dataset-Augmented" contém arquivos idênticos entre treino e teste (achado preliminar, METHODOLOGY.md §4.2).
+- **Limitações:** coleta só em Gana (out–dez/2022); imagens já recortadas e reduzidas pelos autores; sem identificadores de planta ou propriedade; sem classe de oídio; o split oficial "CCMT Dataset-Augmented" contém arquivos idênticos entre treino e teste. O achado foi reproduzido na Fase 2: 1.665 de 6.901 arquivos de teste (24,13%), pelos hashes publicados e com amostra de 5 pares verificada byte a byte (METHODOLOGY.md §4.2).
 - **Permissões/restrições:** permite copiar, adaptar e redistribuir, com crédito, link da licença, indicação de alterações e sem sugerir endosso.
 - **Uso efetivo:**
   - imagens **usadas localmente** desde a Fase 2: 6.549 arquivos em `dados/brutos/`, ignorado pelo Git e verificado por SHA-256;
@@ -117,8 +117,10 @@ Licenças dos artigos do arXiv lidas no registro OAI-PMH oficial (`export.arxiv.
 | R12 | Adebayo, J. et al. (2018). Sanity Checks for Saliency Maps | arXiv:1810.03292**v3** | arXiv não exclusiva | Testes de randomização de parâmetros e de dados para mapas de saliência (P2) | PDF |
 | R13 | Barbedo, J. G. A. (2018). Impact of dataset size and variety on the effectiveness of deep learning and transfer learning for plant disease classification. *Comput. Electron. Agric.* | DOI 10.1016/j.compag.2018.08.013 | Elsevier (não OA) | Efeito do tamanho e da variedade do dataset (resumo lido via Europe PMC) | — (não baixado) |
 | R14 | Barbedo, J. G. A. (2018). Factors influencing the use of deep learning for plant disease recognition. *Biosyst. Eng.* | DOI 10.1016/j.biosystemseng.2018.05.013 | Elsevier (não OA) | Fatores que limitam o deep learning em fitopatologia. **Só metadados (Crossref) confirmados;** resumo não obtido | — |
-| R15 | Sandler, M. et al. (2018). MobileNetV2: Inverted Residuals and Linear Bottlenecks. CVPR | DOI 10.1109/CVPR.2018.00474 · arXiv:1801.04381**v4** | arXiv não exclusiva | Backbone candidata do M3 | PDF (arXiv) |
-| R16 | Tan, M.; Le, Q. V. (2019). EfficientNet: Rethinking Model Scaling for CNNs. ICML | arXiv:1905.11946**v5** | arXiv não exclusiva | Backbone candidata do M3 | PDF |
+| R15 | Sandler, M. et al. (2018). MobileNetV2: Inverted Residuals and Linear Bottlenecks. CVPR | DOI 10.1109/CVPR.2018.00474 · arXiv:1801.04381**v4** | arXiv não exclusiva | Backbone candidata do M3 até 25/11; **substituída** em 26/11 (D-043) | PDF (arXiv) |
+| R16 | Tan, M.; Le, Q. V. (2019). EfficientNet: Rethinking Model Scaling for CNNs. ICML | arXiv:1905.11946**v5** | arXiv não exclusiva | Contexto da família EfficientNet (o M3A usa a EfficientNetV2, R39) | PDF |
+| R39 | Tan, M.; Le, Q. V. (2021). EfficientNetV2: Smaller Models and Faster Training. ICML | arXiv:2104.00298 (citado no código do Keras 3.13.2) | não verificada | Arquitetura do M3A (D-043) | — (não baixado) |
+| R40 | Liu, Z. et al. (2022). A ConvNet for the 2020s. CVPR | arXiv:2201.03545 (citado no código do Keras 3.13.2) | não verificada | Arquitetura do M3B (D-043) | — (não baixado) |
 | R17 | Yosinski, J. et al. (2014). How transferable are features in deep neural networks? NeurIPS 27 | arXiv:1411.1792**v1** | arXiv não exclusiva | Justifica o fine-tuning parcial | PDF |
 | R18 | Guo, C. et al. (2017). On Calibration of Modern Neural Networks | arXiv:1706.04599**v2** | arXiv não exclusiva | O score softmax não é probabilidade calibrada (ressalva da inferência) | PDF |
 | R19 | Shorten, C.; Khoshgoftaar, T. M. (2019). A survey on Image Data Augmentation for Deep Learning. *J. Big Data* | DOI 10.1186/s40537-019-0197-0 | CC BY 4.0 | Fundamentação do augmentation | PDF (Springer) |
@@ -140,7 +142,12 @@ Licenças dos artigos do arXiv lidas no registro OAI-PMH oficial (`export.arxiv.
   - No código instalado, a EfficientNet aplica `Rescaling(1/255)` e `Normalization` internamente e espera pixels em [0, 255]; `efficientnet.preprocess_input` não altera a entrada.
   - `mobilenet_v2.preprocess_input` escala os pixels para [−1, 1].
   - O guia recomenda chamar a base com `training=False` no fine-tuning (BatchNorm em modo de inferência) e usar learning rate muito baixo.
-- **Uso efetivo:** `consultado` (dependência de software; ver THIRD_PARTY_NOTICES.md §3).
+  - **Verificado em 2026-11-26 no código instalado** (`keras/src/applications/efficientnet_v2.py`, `convnext.py`, `callbacks/backup_and_restore.py`, `layers/preprocessing/image_preprocessing/random_flip.py`, `backend/tensorflow/trainer.py`):
+    - `EfficientNetV2S`: `include_preprocessing=True` aplica `Rescaling(1/128, offset=-1)`; tamanho padrão de 384 px; pesos em `.../keras-applications/efficientnet_v2/`, com MD5 registrado;
+    - `ConvNeXtTiny`: `Normalization` com média e variância do ImageNet na escala 0–255; tamanho padrão de 224 px; pesos ImageNet-1k em `.../keras-applications/convnext/`, com SHA-256 registrado. O docstring aponta o repositório oficial e o repositório de conversão;
+    - `RandomFlip("horizontal_and_vertical")` usa um sorteio só para os dois eixos;
+    - `BackupAndRestore` salva pesos e otimizador e grava a época em `model._initial_epoch`, que o `fit` lê e só o construtor zera (METHODOLOGY.md §4.5).
+- **Uso efetivo:** `consultado` (dependência de software; ver THIRD_PARTY_NOTICES.md §3). As arquiteturas oficiais são **usadas** pelo M3A e pelo M3B (D-043), sem cópia de código.
 
 ### R27 — Exemplo oficial de Grad-CAM (keras-io)
 - **Autoria:** fchollet (criado em 2020/04/26; modificado em 2021/03/07). **Licença:** Apache-2.0 (repositório keras-team/keras-io).
@@ -151,7 +158,17 @@ Licenças dos artigos do arXiv lidas no registro OAI-PMH oficial (`export.arxiv.
 - **Fontes dos pesos (código do Keras 3.13.2):** `https://storage.googleapis.com/keras-applications/` (EfficientNet) e `https://storage.googleapis.com/tensorflow/keras-applications/mobilenet_v2/`.
 - **Licença:** **não declarada explicitamente** para os pesos. O repositório `keras-team/keras-applications` está arquivado (licença "NOASSERTION" segundo a API do GitHub, Fase 0).
   Os termos do ImageNet restringem o uso a "non-commercial research and educational purposes", mas isso foi **verificado só por fonte secundária**: o site image-net.org não respondeu e o espelho no Hugging Face exige login.
-- **Uso efetivo:** `previsto` (M3, Fase 3), com download em tempo de execução e sem redistribuir os pesos base.
+- **Pesos usados a partir de 2026-11-26 (D-043), baixados por `keras.utils.get_file` com conferência do hash registrado no Keras:**
+  - `https://storage.googleapis.com/tensorflow/keras-applications/efficientnet_v2/efficientnetv2-s_notop.h5`: 82.420.632 bytes; SHA-256 `8aac964b3e47a8c0d2aec6b6104baf37c584d7aacab0ad5526b460aef3383e6a`; MD5 `af0682fb74e8c54910f2d4393339c070`, igual ao registrado no Keras;
+  - `https://storage.googleapis.com/tensorflow/keras-applications/convnext/convnext_tiny_notop.h5`: 111.650.432 bytes; SHA-256 `d547c096cabd03329d7be5562c5e14798aa39ed24b474157cef5e85ab9e49ef1`, igual ao registrado no Keras.
+- **Licenças do código de origem** (API do GitHub, `/repos/<repo>/license`, consultada em 2026-11-26):
+  - `google/automl` (EfficientNetV2 oficial): Apache-2.0;
+  - `facebookresearch/ConvNeXt`: MIT;
+  - `sayakpaul/keras-convnext-conversion` (conversão citada no código do Keras): Apache-2.0;
+  - `keras-team/keras`: Apache-2.0.
+
+  Os arquivos de pesos em si não trazem licença.
+- **Uso efetivo:** `usado` (M3A e M3B), com download em tempo de execução e **sem redistribuir** os pesos base. As origens e os hashes ficam em `config.yaml` e nos metadados de cada modelo. Reavaliar antes de qualquer uso não acadêmico.
 
 ### R29 — Ambiente Google Colab
 - **Fontes:**
@@ -174,6 +191,20 @@ Licenças dos artigos do arXiv lidas no registro OAI-PMH oficial (`export.arxiv.
 - **URL:** https://data.mendeley.com/faq (acesso em 2026-11-24).
 - **Contribuição:** não documenta download seletivo por pasta. Fontes secundárias descrevem o botão "Download All", que gera um zip do dataset inteiro (8,42 GB, quatro culturas), opção vetada pelo responsável.
 - **Uso efetivo:** `consultado`.
+
+### R38 — Extensão oficial do Google Colab para o VS Code
+- **Organização:** Google. **Identificador:** `google.colab` ("Colab"), versão **0.9.7** instalada em 2026-11-26 com autorização do responsável (`code --install-extension Google.colab`).
+- **Fontes** (acesso em 2026-11-26):
+  - https://marketplace.visualstudio.com/items?itemName=Google.colab;
+  - https://github.com/googlecolab/colab-vscode (README e guia do usuário; licença Apache-2.0);
+  - anúncio em https://developers.googleblog.com/en/google-colab-is-coming-to-vs-code;
+  - manifesto `package.json` da extensão instalada.
+- **Contribuição** [V]:
+  - exige VS Code ^1.99.3 e a extensão Jupyter (`ms-toolsai.jupyter`);
+  - conexão por *Select Kernel > Colab* (servidor automático ou "New Colab Server", com escolha de máquina) e login Google por OAuth no navegador;
+  - comandos de interface `Upload to Colab`, `Download...`, `Mount Google Drive to Server...`, `Mount Server to Workspace...` (experimental) e terminal;
+  - **nenhuma API documentada para executar células por programa**: a execução se dá pela interface de notebook.
+- **Uso efetivo:** `consultado` e instalado como ferramenta do usuário (não incorporada ao repositório). Base de D-046 e L-18.
 
 ### R37 — DataCite: registro do DOI do CCMT
 - **URL:** https://api.datacite.org/dois/10.17632/bwh3zbpkpv.1 (acesso em 2026-11-24).
@@ -215,9 +246,21 @@ Nenhum é usado na V1 (decisão D-001). Avaliados por causa da ausência de oíd
 ## 7. Materiais do professor
 
 ### R34 — Materiais da disciplina (Prof. Caio Ponte)
-- 3.1 RNA · 3.2 Perceptron e MLP · 3.3 CNNs · 3.4 Redes Convolucionais · enunciado do Projeto 3 (T326, turmas 16/17).
-- **Situação:** **pendente** — não estão no diretório do projeto. Destino previsto: `referencias/materiais_professor/` (ignorado; uso acadêmico interno, não redistribuir).
-- **Impacto:** os requisitos do professor foram registrados a partir do PDF do plano (fonte secundária), e o M1 ainda não foi conferido contra as arquiteturas apresentadas em aula.
+- **Situação:** **disponíveis** em `referencias/materiais_professor/` desde 2026-11-24 (29 arquivos; ignorados pelo Git; uso acadêmico interno, **não redistribuir**). Conferidos em 2026-11-25.
+- **Arquivos usados no projeto** (SHA-256 no Apêndice A):
+  - `Projeto 3 - Aprendizado Profundo (CNNs).pdf` — enunciado, T326, turmas 16/17, 2 páginas;
+  - `3.1-Redes Neurais Artificiais (RNA).pdf`, `3.2-Perceptron e MLP.ipynb`, `3.3-Redes Neurais Convolucionais (CNNs).pdf`, `3.4-Redes Convolucionais.ipynb`.
+  - Os outros 24 arquivos (unidades 0–2: introdução, estatística, pandas, aprendizado de máquina clássico) não foram usados.
+- **Contribuição** [V]:
+  - **Enunciado:** escolher imagens da internet e um problema (Dog vs Cat proibido; Kaggle só como sugestão); treinar total ou parcialmente uma CNN e avaliá-la em teste; equipe de até 5; apresentação de 10–15 min conduzida pelo notebook, enviado ao AVA até o fim da aula; estrutura obrigatória em três seções (METHODOLOGY.md §9).
+  - **Aula 3.4, células 11–28:**
+    - `image_dataset_from_directory` com 180×180 e lote 32; `Rescaling(1/255)`;
+    - `Conv2D` 16/32/64 (3×3, `same`, ReLU) + `MaxPool2D`, `Flatten`, densas 128/64 e saída sigmoide; Adam 0,001, perda binária;
+    - versão regularizada: `RandomFlip`, `RandomRotation(0,1)`, `RandomZoom(0,1)`, `Dropout(0,2)`, até 50 épocas, `EarlyStopping(patience=7)` e `ModelCheckpoint` por `val_loss`.
+  - **Aula 3.2:** demonstra `Dense(10, softmax)` com entropia cruzada esparsa (saída multiclasse).
+  - D-039 (M1/M2) segue esse percurso, adaptado a 5 classes.
+- **Impacto:** substitui a fonte secundária (PDF do plano) para os requisitos; L-08 resolvida.
+- **Uso efetivo:** `consultado`; nenhum código copiado.
 
 ---
 
@@ -271,6 +314,11 @@ df9d362dcb815d30b6d3bd9ed37c371ae596771f392e8c18a5b30ecceb06ec39 *referencias/da
 4c728b3d417f49139f1a8e8f5dc3d13eee8e6b827659e0f948f605725a4d7198 *referencias/datasets_documentacao/complementares/mendeley_xx94td2tyt_folders_v1.json
 efef53da0b77ef71cc854218405004005c18e84b70926b74ea465f2799cc4177 *referencias/datasets_documentacao/ibge/sidra_1613_castanha_caju_BR_CE_2023-2025.json
 e4249e3831ab75f415da6ccdf3f09b1289b15d5800ad0187767dd7e02a4583ce *referencias/datasets_documentacao/ibge/sidra_1613_metadados.json
+e9d7a2776a1d54c6b1c3e23cbe32d75047a1d1f90b2ce81f8a75da0c0e263c60 *referencias/materiais_professor/Projeto 3 - Aprendizado Profundo (CNNs).pdf
+5ca906f507c960e226c3a07875da8451a385d7d7f73452406b1a1c58e0453e60 *referencias/materiais_professor/3.1-Redes Neurais Artificiais (RNA).pdf
+dea8c03024601997f5a51b1f5a77e0b18c39840bd20dccbe3e0a2450c5238b75 *referencias/materiais_professor/3.2-Perceptron e MLP.ipynb
+8ec38f46a16cd77e546ccb603e581ccf5cdcb58fdc85541751d6aec7020c3e2c *referencias/materiais_professor/3.3-Redes Neurais Convolucionais (CNNs).pdf
+d441a6474e648fc9b44f006148fb8432943f2d6d0426520c78f882cf4760f95d *referencias/materiais_professor/3.4-Redes Convolucionais.ipynb
 ```
 
 ## Apêndice B — Como reconstruir `referencias/`

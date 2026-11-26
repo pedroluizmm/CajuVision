@@ -1,7 +1,7 @@
 # CajuVision — configuração compartilhada (notebook, módulos de src/ e testes).
-# Contém apenas parâmetros verificados e aprovados. Hiperparâmetros de treino, resolução de entrada
-# e critérios de seleção serão adicionados após aprovação (docs/METHODOLOGY.md §8).
-# Caminhos são relativos à raiz do repositório.
+# Contém parâmetros verificados e aprovados. O bloco `treinamento` traz a configuração INICIAL da Fase 3
+# (autorizada em 2026-11-26 para smoke tests e benchmark); o treino definitivo e o bloco `selecao` (proposta)
+# dependem de nova autorização (docs/METHODOLOGY.md §8). Caminhos são relativos à raiz do repositório.
 
 semente: 42  # plano do projeto, p.8
 
@@ -31,9 +31,16 @@ dados:
     manifesto: "dados/manifest.csv"   # versionado
     metadados_ccmt: "referencias/datasets_documentacao/ccmt"  # cópia local, ignorada pelo Git
 
-  # SHA-256 do manifesto congelado (Fase 2, 2026-11-24). O notebook regenera a divisão e exige igualdade
-  # byte a byte; qualquer mudança na divisão exige aprovação e atualização deste valor.
-  manifesto_sha256: "8b182a8c6877ab160fefd4cf3b7c981c5973341de6c3991668f3423c7be07f43"
+  # Manifesto OFICIAL: divisão v2, opção C+ (docs/METHODOLOGY.md D-041), aprovada e congelada em 2026-11-26.
+  # O notebook regenera a v1 e a revisão e exige igualdade byte a byte; mudar a divisão exige nova autorização.
+  manifesto_versao: "v2 (opção C+)"
+  manifesto_sha256: "f8d7c94fdfeaabda8ae471548b1949d28c4dac2262079e8f63c5b2d5d2ef6929"
+  # Versões anteriores preservadas byte a byte (nunca editar). Nenhuma delas é usada em treinamento.
+  historico_manifestos:
+    v1: {arquivo: "dados/historico/manifest_v1.csv", sha256: "8b182a8c6877ab160fefd4cf3b7c981c5973341de6c3991668f3423c7be07f43",
+         resultados: "resultados/auditoria/historico/v1"}
+    v2_opcao_c: {arquivo: "dados/historico/manifest_v2_opcao_c.csv",    # proposta de 2026-11-25, nunca oficial
+                 sha256: "cae7abcea78ad23559dec94bee3e20c393cf08fa72ce0b0411502ff8c9d93083"}
 
   split:  # D-005 — agrupado e estratificado; proporções iniciais
     treino: 0.70
@@ -69,6 +76,110 @@ auditoria:
     2: 6
   detalhe_lado: 64                 # imagem de detalhes: cinza 64×64 menos desfoque de caixa
   detalhe_raio: 3
+  # D-036/D-041 (aprovadas em 2026-11-26): busca de candidatos à revisão visual, igual para todas as partições.
+  # Limiares = percentil 99,9 do controle negativo correspondente, arredondado para cima ao múltiplo de 0,05
+  # (resultados/auditoria/revisao_v2/controles_similaridade.csv). Escore alto é candidato, não prova.
+  revisao_ligacoes:
+    detalhe_lado: 48               # similaridade deslocada: cinza 48×48 menos desfoque de caixa
+    detalhe_raio: 2
+    max_desloc: 3                  # deslocamentos |dy|,|dx| ≤ 3 px, 8 simetrias D4 (±5 px não acrescentou positivos)
+    vizinhanca_sequencial: 2       # candidatos sequenciais: mesma pasta, Δ ≤ 2, qualquer pHash
+    limite_sequencial: 0.45        # controle: mesma pasta, |Δ| > 50 (p99,9 = 0,429)
+    limite_global: 0.60            # pares com pHash-D4 ≤ 10 fora da sequência; controle: entre classes (p99,9 = 0,556)
+    politica_inconclusivo: "ligar_sequenciais"   # opção C (alternativas A "ligar" e B "nao_ligar" rejeitadas)
+    # Opção C+: pares inconclusivos não sequenciais ligados por precaução, por decisão do responsável após a revisão
+    # independente do Codex (docs/REVISAO_VISUAL_CODEX_V2.md). Não afirma correspondência fotográfica.
+    ligacoes_preventivas: ["R157", "R194"]
+    arquivos:   # artefatos versionados que regeneram a divisão aprovada (ds.manifesto_aprovado)
+      ligacoes_v1: "resultados/auditoria/ligacoes_agrupamento.csv"
+      inspecao_fase2: "resultados/auditoria/inspecao_visual.csv"
+      adjudicacao: "resultados/auditoria/revisao_v2/adjudicacao_pares.csv"
+      revisao_codex: "resultados/auditoria/revisao_v2/revisao_codex_p1p2.csv"
+
+treinamento:
+  # Protocolo da Fase 3 (docs/METHODOLOGY.md D-043 a D-046). Os valores de épocas, paciência e taxas são a
+  # configuração INICIAL; a proposta para o treino definitivo fica na METHODOLOGY §8 e depende de autorização.
+  treino_definitivo_autorizado: false   # só o responsável muda isto; o notebook recusa EXECUCAO="treino" com false
+  lote: 32
+  precisao_gpu: "mixed_float16"         # em CPU, sempre float32; conferida no benchmark (perda finita, comparação float32)
+  perda: "sparse_categorical_crossentropy"
+  pesos_classe: "balanceado"            # n / (k · n_c), só do treino ("nenhum" desliga)
+  monitor: "val_f1_macro"               # modo max, no ModelCheckpoint e no EarlyStopping; val_loss só diagnóstico
+  # XLA desligado em TODAS as compilações (extração, fine-tuning e comparação float32). Com o padrão "auto", o Keras
+  # liga o XLA quando há GPU; no benchmark de 26/11 isso expôs a F1Macro com bincount (D-047). A GPU continua sendo
+  # usada pelos kernels cuDNN; a métrica atual também funciona com XLA (testes de regressão).
+  jit_compile: false
+  modelos:
+    m1:
+      nome: "M1 — CNN baseline"
+      resolucao: 128
+      fase_unica: {taxa: 0.001, epocas_max: 30, paciencia: 5}
+    m2:
+      nome: "M2 — CNN regularizada"
+      resolucao: 128
+      dropout: 0.2
+      fase_unica: {taxa: 0.001, epocas_max: 30, paciencia: 5}
+    m3a:
+      nome: "M3A — EfficientNetV2-S"
+      arquitetura: "EfficientNetV2S"
+      resolucao: 224                    # comum aos M3; tamanho padrão do Keras para a EfficientNetV2-S: 384 px
+      dropout: 0.2
+      fase_extracao: {taxa: 0.001, epocas_max: 15, paciencia: 5}
+      fase_ajuste: {taxa: 0.00001, epocas_max: 20, paciencia: 5, primeira_camada: "block6"}
+    m3b:
+      nome: "M3B — ConvNeXt Tiny"
+      arquitetura: "ConvNeXtTiny"
+      resolucao: 224                    # tamanho padrão do Keras para a ConvNeXt Tiny (ImageNet-1k)
+      dropout: 0.2
+      fase_extracao: {taxa: 0.001, epocas_max: 15, paciencia: 5}
+      fase_ajuste: {taxa: 0.00001, epocas_max: 20, paciencia: 5, primeira_camada: "convnext_tiny_downsampling_block_2"}
+  pesos_pre_treinados:                  # pesos oficiais do Keras Applications (baixados em tempo de execução; não redistribuídos)
+    EfficientNetV2S:
+      arquivo: "efficientnetv2-s_notop.h5"
+      url: "https://storage.googleapis.com/tensorflow/keras-applications/efficientnet_v2/efficientnetv2-s_notop.h5"
+      bytes: 82420632
+      sha256: "8aac964b3e47a8c0d2aec6b6104baf37c584d7aacab0ad5526b460aef3383e6a"
+      md5_registrado_no_keras: "af0682fb74e8c54910f2d4393339c070"
+      origem: "google/automl (EfficientNetV2), Apache-2.0; ImageNet"
+    ConvNeXtTiny:
+      arquivo: "convnext_tiny_notop.h5"
+      url: "https://storage.googleapis.com/tensorflow/keras-applications/convnext/convnext_tiny_notop.h5"
+      bytes: 111650432
+      sha256: "d547c096cabd03329d7be5562c5e14798aa39ed24b474157cef5e85ab9e49ef1"
+      origem: "facebookresearch/ConvNeXt, MIT; conversão sayakpaul/keras-convnext-conversion, Apache-2.0; ImageNet-1k"
+  benchmark:                            # custo operacional (Etapa 4), nunca usado para escolher modelo
+    modelos: ["m1", "m2", "m3a", "m3b"]
+    epocas: 3                           # épocas completas (M1/M2) ou de extração de características (M3)
+    passos_ajuste: 60                   # passos de fine-tuning medidos nos M3 (uma época curta + validação completa)
+    passos_float32: 30                  # passos em float32 nos M3, só para comparar a vazão com a precisão mista
+    reduzido:                           # SÓ para validar o caminho do código em CPU (CAJUVISION_BENCHMARK_REDUZIDO=1);
+      treino_por_classe: 8              # o resumo sai marcado como "reduzido" e nunca vale como medição
+      validacao_por_classe: 4
+      lote: 8
+      epocas: 2
+      passos_ajuste: 3
+      passos_float32: 2
+  smoke:                                # verificações técnicas locais em CPU (não são métricas)
+    treino_por_classe: 6
+    validacao_por_classe: 4
+    lote: 8
+
+selecao:
+  # PROPOSTA (D-045, aguarda aprovação): escolha entre modelos só com a validação; o teste nunca participa.
+  metrica: "f1_macro"
+  bootstrap: {reamostragens: 2000, nivel: 0.95, unidade: "grupo"}
+  desempate: ["menor_f1_por_classe", "estabilidade_da_curva", "lacuna_treino_validacao", "custo_computacional"]
+
+avaliacao:
+  teste_liberado: false   # trava do teste (R-07): só muda na abertura única, com data e commit registrados
+  # Imagens do teste oficial exibidas a pessoas ou agentes durante a EDA e as auditorias (lista congelada em
+  # 2026-11-26; D-042). Avaliação principal: teste inteiro; sensibilidade: teste sem estas imagens. Nenhuma das duas
+  # escolhe ou reajusta modelos. Nenhuma predição no teste foi feita até a abertura única (R-07).
+  exposicao_visual:
+    arquivo: "resultados/auditoria/exposicao_visual_teste.csv"
+    sha256: "4a81fea9cb9ee26646deedd0c89babe041a8f3917d955217a14c87bbb5277255"
+    fontes: "resultados/auditoria/exposicao_visual_fontes.csv"
+    imagens: 42
 
 visual:
   # Identidade visual do CajuVision (cores definidas pelo responsável).

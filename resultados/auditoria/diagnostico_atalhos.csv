@@ -1,10 +1,10 @@
 características,nº de atributos,modelo,acuracia,acuracia_balanceada,f1_macro
-Aquisição (metadados do arquivo),8,baseline_majoritario,0.2608257804632427,0.2,0.08274760383386581
-Aquisição (metadados do arquivo),8,regressao_logistica,0.30513595166163143,0.36505551562537636,0.2741230586956903
-Aquisição (metadados do arquivo),8,gradient_boosting,0.3021148036253776,0.334860585304792,0.28777809048274866
-Periferia da imagem (faixa de 4 px),28,baseline_majoritario,0.2608257804632427,0.2,0.08274760383386581
-Periferia da imagem (faixa de 4 px),28,regressao_logistica,0.5629405840886204,0.5985688285088483,0.5602136550270702
-Periferia da imagem (faixa de 4 px),28,gradient_boosting,0.6807653575025177,0.6623417993272804,0.6728116718379448
-Centro da imagem (controle),8,baseline_majoritario,0.2608257804632427,0.2,0.08274760383386581
-Centro da imagem (controle),8,regressao_logistica,0.5901309164149043,0.6347752947957137,0.6034689901976015
-Centro da imagem (controle),8,gradient_boosting,0.67472306143001,0.6983458343663317,0.6927165367886416
+Aquisição (metadados do arquivo),8,baseline_majoritario,0.25635808748728384,0.2,0.08161943319838057
+Aquisição (metadados do arquivo),8,regressao_logistica,0.31027466937945064,0.36868375246844554,0.2803628417371592
+Aquisição (metadados do arquivo),8,gradient_boosting,0.3051881993896236,0.34570513590698615,0.29268034217730887
+Periferia da imagem (faixa de 4 px),28,baseline_majoritario,0.25635808748728384,0.2,0.08161943319838057
+Periferia da imagem (faixa de 4 px),28,regressao_logistica,0.5666327568667345,0.601880085151742,0.5638961898686905
+Periferia da imagem (faixa de 4 px),28,gradient_boosting,0.6744659206510681,0.6599473809061698,0.6644799499328163
+Centro da imagem (controle),8,baseline_majoritario,0.25635808748728384,0.2,0.08161943319838057
+Centro da imagem (controle),8,regressao_logistica,0.5920651068158698,0.6341995972441726,0.6039320763294286
+Centro da imagem (controle),8,gradient_boosting,0.6826042726347915,0.7038123580932665,0.6995268554423602

@@ -1,0 +1,225 @@
+caminho,rotulo,grupo_v1,grupo_v2,tamanho_grupo_v1,tamanho_grupo_v2,status_v1,status_v2,split_v1,split_v2
+anthracnose/anthracnose1192_.jpg,anthracnose,G0198,G0198,1,2,incluida,incluida,treino,treino
+anthracnose/anthracnose1193_.jpg,anthracnose,G0199,G0198,1,2,incluida,incluida,treino,treino
+anthracnose/anthracnose1290_.jpg,anthracnose,G0292,G0291,1,2,incluida,incluida,treino,treino
+anthracnose/anthracnose1291_.jpg,anthracnose,G0293,G0291,1,2,incluida,incluida,treino,treino
+anthracnose/anthracnose1336_.jpg,anthracnose,G0334,G0332,1,3,incluida,incluida,treino,treino
+anthracnose/anthracnose1337_.jpg,anthracnose,G0335,G0332,2,3,incluida,incluida,treino,treino
+anthracnose/anthracnose1338_.jpg,anthracnose,G0335,G0332,2,3,incluida,incluida,treino,treino
+anthracnose/anthracnose134_.jpg,anthracnose,G0345,G0342,2,3,incluida,incluida,validacao,treino
+anthracnose/anthracnose135_.jpg,anthracnose,G0345,G0342,2,3,incluida,incluida,validacao,treino
+anthracnose/anthracnose137_.jpg,anthracnose,G0373,G0342,1,3,incluida,incluida,treino,treino
+anthracnose/anthracnose1392_.jpg,anthracnose,G0383,G0379,1,2,incluida,incluida,teste,teste
+anthracnose/anthracnose1393_.jpg,anthracnose,G0384,G0379,1,2,incluida,incluida,teste,teste
+anthracnose/anthracnose1418_.jpg,anthracnose,G0407,G0402,1,2,incluida,incluida,treino,treino
+anthracnose/anthracnose1419_.jpg,anthracnose,G0408,G0402,1,2,incluida,incluida,treino,treino
+anthracnose/anthracnose1460_.jpg,anthracnose,G0448,G0442,1,3,incluida,incluida,teste,treino
+anthracnose/anthracnose1461_.jpg,anthracnose,G0449,G0442,1,3,incluida,incluida,treino,treino
+anthracnose/anthracnose1462_.jpg,anthracnose,G0450,G0442,1,3,incluida,incluida,validacao,treino
+anthracnose/anthracnose1526_.jpg,anthracnose,G0510,G0502,1,2,incluida,incluida,treino,treino
+anthracnose/anthracnose1527_.jpg,anthracnose,G0511,G0502,1,2,incluida,incluida,treino,treino
+anthracnose/anthracnose1528_.jpg,anthracnose,G0512,G0503,1,2,incluida,incluida,treino,treino
+anthracnose/anthracnose1529_.jpg,anthracnose,G0513,G0503,1,2,incluida,incluida,validacao,treino
+anthracnose/anthracnose1568_.jpg,anthracnose,G0550,G0540,1,2,incluida,incluida,teste,treino
+anthracnose/anthracnose1569_.jpg,anthracnose,G0551,G0540,1,2,incluida,incluida,treino,treino
+anthracnose/anthracnose1672_.jpg,anthracnose,G0619,G0608,1,3,incluida,incluida,teste,treino
+anthracnose/anthracnose1673_.jpg,anthracnose,G0620,G0608,2,3,incluida,incluida,treino,treino
+anthracnose/anthracnose1674_.jpg,anthracnose,G0620,G0608,2,3,incluida,incluida,treino,treino
+anthracnose/anthracnose1693_.jpg,anthracnose,G0630,G0618,1,2,incluida,incluida,treino,treino
+anthracnose/anthracnose1694_.jpg,anthracnose,G0631,G0618,1,2,incluida,incluida,treino,treino
+anthracnose/anthracnose39_.jpg,anthracnose,G0847,G0834,1,2,incluida,incluida,treino,treino
+anthracnose/anthracnose418_.jpg,anthracnose,G0864,G0851,1,2,incluida,incluida,treino,treino
+anthracnose/anthracnose41_.jpg,anthracnose,G0866,G0834,1,2,incluida,incluida,validacao,treino
+anthracnose/anthracnose420_.jpg,anthracnose,G0867,G0851,1,2,incluida,incluida,validacao,treino
+anthracnose/anthracnose471_.jpg,anthracnose,G0911,G0896,1,2,incluida,incluida,validacao,treino
+anthracnose/anthracnose809_.jpg,anthracnose,G1243,G0896,1,2,incluida,incluida,treino,treino
+gumosis/gumosis165_.jpg,gummosis,G1505,G1489,1,2,incluida,incluida,treino,treino
+gumosis/gumosis166_.jpg,gummosis,G1506,G1489,1,2,incluida,incluida,treino,treino
+gumosis/gumosis299_.jpg,gummosis,G1651,G1634,1,2,incluida,incluida,treino,treino
+gumosis/gumosis300_.jpg,gummosis,G1654,G1634,1,2,incluida,incluida,treino,treino
+gumosis/gumosis329_.jpg,gummosis,G1682,G1664,1,2,incluida,incluida,teste,teste
+gumosis/gumosis330_.jpg,gummosis,G1684,G1664,1,2,incluida,incluida,teste,teste
+gumosis/gumosis55_.jpg,gummosis,G1763,G1744,1,2,incluida,incluida,treino,treino
+gumosis/gumosis56_.jpg,gummosis,G1764,G1744,1,2,incluida,incluida,treino,treino
+gumosis/gumosis97_.jpg,gummosis,G1806,G1786,1,2,incluida,incluida,treino,treino
+gumosis/gumosis98_.jpg,gummosis,G1807,G1786,1,2,incluida,incluida,treino,treino
+healthy/healthy1053_.jpg,healthy,G1867,G1846,1,2,incluida,incluida,teste,treino
+healthy/healthy1054_.jpg,healthy,G1868,G1846,1,2,incluida,incluida,treino,treino
+healthy/healthy1134_.jpg,healthy,G1953,G1931,2,3,incluida,incluida,teste,treino
+healthy/healthy1135_.jpg,healthy,G1953,G1931,2,3,incluida,incluida,teste,treino
+healthy/healthy1136_.jpg,healthy,G1954,G1931,1,3,incluida,incluida,treino,treino
+healthy/healthy1232_.jpg,healthy,G2048,G2025,2,3,incluida,incluida,treino,treino
+healthy/healthy1233_.jpg,healthy,G2048,G2025,2,3,incluida,incluida,treino,treino
+healthy/healthy1234_.jpg,healthy,G2049,G2025,1,3,incluida,incluida,teste,treino
+healthy/healthy125_.jpg,healthy,G2073,G2049,1,3,incluida,incluida,teste,validacao
+healthy/healthy1265_.jpg,healthy,G2079,G2055,2,3,incluida,incluida,treino,treino
+healthy/healthy1266_.jpg,healthy,G2079,G2055,2,3,incluida,incluida,treino,treino
+healthy/healthy1267_.jpg,healthy,G2080,G2055,1,3,incluida,incluida,treino,treino
+healthy/healthy1278_.jpg,healthy,G2091,G2066,1,2,incluida,incluida,treino,treino
+healthy/healthy1279_.jpg,healthy,G2092,G2066,1,2,incluida,incluida,validacao,treino
+healthy/healthy127_.jpg,healthy,G2093,G2049,2,3,incluida,incluida,validacao,validacao
+healthy/healthy1285_.jpg,healthy,G2098,G2071,1,2,incluida,incluida,treino,treino
+healthy/healthy1286_.jpg,healthy,G2099,G2071,1,2,incluida,incluida,treino,treino
+healthy/healthy128_.jpg,healthy,G2093,G2049,2,3,incluida,incluida,validacao,validacao
+healthy/healthy1297_.jpg,healthy,G2108,G2080,5,8,incluida,incluida,treino,treino
+healthy/healthy1298_.jpg,healthy,G2108,G2080,5,8,incluida,incluida,treino,treino
+healthy/healthy1299_.jpg,healthy,G2108,G2080,5,8,incluida,incluida,treino,treino
+healthy/healthy1300_.jpg,healthy,G2108,G2080,5,8,incluida,incluida,treino,treino
+healthy/healthy1301_.jpg,healthy,G2108,G2080,5,8,incluida,incluida,treino,treino
+healthy/healthy1302_.jpg,healthy,G2111,G2080,3,8,incluida,incluida,validacao,treino
+healthy/healthy1303_.jpg,healthy,G2111,G2080,3,8,incluida,incluida,validacao,treino
+healthy/healthy1304_.jpg,healthy,G2111,G2080,3,8,incluida,incluida,validacao,treino
+healthy/healthy190_.jpg,healthy,G2206,G2177,1,2,incluida,incluida,treino,treino
+healthy/healthy191_.jpg,healthy,G2207,G2177,1,2,incluida,incluida,treino,treino
+healthy/healthy345_.jpg,healthy,G2355,G2325,2,4,incluida,incluida,treino,treino
+healthy/healthy346_.jpg,healthy,G2355,G2325,2,4,incluida,incluida,treino,treino
+healthy/healthy348_.jpg,healthy,G2357,G2325,2,4,incluida,incluida,treino,treino
+healthy/healthy349_.jpg,healthy,G2357,G2325,2,4,incluida,incluida,treino,treino
+healthy/healthy382_.jpg,healthy,G2387,G2356,2,3,incluida,incluida,treino,treino
+healthy/healthy383_.jpg,healthy,G2387,G2356,2,3,incluida,incluida,treino,treino
+healthy/healthy384_.jpg,healthy,G2388,G2356,1,3,incluida,incluida,treino,treino
+healthy/healthy404_.jpg,healthy,G2405,G2373,1,6,incluida,incluida,teste,treino
+healthy/healthy405_.jpg,healthy,G2406,G2373,5,6,incluida,incluida,treino,treino
+healthy/healthy406_.jpg,healthy,G2406,G2373,5,6,incluida,incluida,treino,treino
+healthy/healthy407_.jpg,healthy,G2406,G2373,5,6,incluida,incluida,treino,treino
+healthy/healthy408_.jpg,healthy,G2406,G2373,5,6,incluida,incluida,treino,treino
+healthy/healthy409_.jpg,healthy,G2406,G2373,5,6,incluida,incluida,treino,treino
+healthy/healthy412_.jpg,healthy,G2410,G2377,1,2,incluida,incluida,treino,treino
+healthy/healthy413_.jpg,healthy,G2411,G2377,1,2,incluida,incluida,treino,treino
+healthy/healthy451_.jpg,healthy,G2436,G2402,6,7,incluida,incluida,teste,validacao
+healthy/healthy452_.jpg,healthy,G2436,G2402,6,7,incluida,incluida,teste,validacao
+healthy/healthy453_.jpg,healthy,G2436,G2402,6,7,incluida,incluida,teste,validacao
+healthy/healthy454_.jpg,healthy,G2436,G2402,6,7,incluida,incluida,teste,validacao
+healthy/healthy455_.jpg,healthy,G2436,G2402,6,7,incluida,incluida,teste,validacao
+healthy/healthy456_.jpg,healthy,G2436,G2402,6,7,incluida,incluida,teste,validacao
+healthy/healthy458_.jpg,healthy,G2438,G2402,1,7,incluida,incluida,validacao,validacao
+healthy/healthy459_.jpg,healthy,G2439,G2404,1,2,incluida,incluida,treino,treino
+healthy/healthy461_.jpg,healthy,G2442,G2404,1,2,incluida,incluida,validacao,treino
+healthy/healthy506_.jpg,healthy,G2466,G2430,1,2,incluida,incluida,treino,treino
+healthy/healthy507_.jpg,healthy,G2467,G2430,1,2,incluida,incluida,teste,treino
+healthy/healthy509_.jpg,healthy,G2469,G2432,1,2,incluida,incluida,treino,treino
+healthy/healthy510_.jpg,healthy,G2471,G2432,1,2,incluida,incluida,teste,treino
+healthy/healthy511_.jpg,healthy,G2472,G2434,1,3,incluida,incluida,teste,treino
+healthy/healthy512_.jpg,healthy,G2473,G2434,2,3,incluida,incluida,treino,treino
+healthy/healthy513_.jpg,healthy,G2473,G2434,2,3,incluida,incluida,treino,treino
+healthy/healthy527_.jpg,healthy,G2487,G2448,1,7,incluida,incluida,teste,treino
+healthy/healthy528_.jpg,healthy,G2488,G2448,6,7,incluida,incluida,treino,treino
+healthy/healthy529_.jpg,healthy,G2488,G2448,6,7,incluida,incluida,treino,treino
+healthy/healthy531_.jpg,healthy,G2488,G2448,6,7,incluida,incluida,treino,treino
+healthy/healthy532_.jpg,healthy,G2488,G2448,6,7,incluida,incluida,treino,treino
+healthy/healthy533_.jpg,healthy,G2488,G2448,6,7,incluida,incluida,treino,treino
+healthy/healthy534_.jpg,healthy,G2488,G2448,6,7,incluida,incluida,treino,treino
+healthy/healthy536_.jpg,healthy,G2492,G2452,3,4,incluida,incluida,validacao,treino
+healthy/healthy537_.jpg,healthy,G2492,G2452,3,4,incluida,incluida,validacao,treino
+healthy/healthy538_.jpg,healthy,G2492,G2452,3,4,incluida,incluida,validacao,treino
+healthy/healthy539_.jpg,healthy,G2493,G2452,1,4,incluida,incluida,treino,treino
+healthy/healthy546_.jpg,healthy,G2500,G2459,2,3,incluida,incluida,teste,treino
+healthy/healthy547_.jpg,healthy,G2500,G2459,2,3,incluida,incluida,teste,treino
+healthy/healthy548_.jpg,healthy,G2501,G2459,1,3,incluida,incluida,treino,treino
+healthy/healthy569_.jpg,healthy,G2517,G2475,1,2,incluida,incluida,treino,treino
+healthy/healthy570_.jpg,healthy,G2519,G2475,1,2,incluida,incluida,teste,treino
+healthy/healthy788_.jpg,healthy,G2741,G2698,3,4,incluida,incluida,treino,treino
+healthy/healthy789_.jpg,healthy,G2741,G2698,3,4,incluida,incluida,treino,treino
+healthy/healthy790_.jpg,healthy,G2741,G2698,3,4,incluida,incluida,treino,treino
+healthy/healthy791_.jpg,healthy,G2743,G2698,1,4,incluida,incluida,treino,treino
+healthy/healthy825_.jpg,healthy,G2764,G2720,1,2,incluida,incluida,teste,treino
+healthy/healthy826_.jpg,healthy,G2765,G2720,1,2,incluida,incluida,treino,treino
+leaf miner/leaf miner1076_.jpg,leaf_miner,G3012,G2967,1,2,incluida,incluida,treino,treino
+leaf miner/leaf miner1077_.jpg,leaf_miner,G3013,G2967,1,2,incluida,incluida,treino,treino
+leaf miner/leaf miner1113_.jpg,leaf_miner,G3048,G3002,3,8,incluida,incluida,treino,treino
+leaf miner/leaf miner1114_.jpg,leaf_miner,G3048,G3002,3,8,incluida,incluida,treino,treino
+leaf miner/leaf miner1115_.jpg,leaf_miner,G3048,G3002,3,8,incluida,incluida,treino,treino
+leaf miner/leaf miner1117_.jpg,leaf_miner,G3050,G3002,5,8,incluida,incluida,teste,treino
+leaf miner/leaf miner1118_.jpg,leaf_miner,G3050,G3002,5,8,incluida,incluida,teste,treino
+leaf miner/leaf miner1119_.jpg,leaf_miner,G3050,G3002,5,8,incluida,incluida,teste,treino
+leaf miner/leaf miner1120_.jpg,leaf_miner,G3050,G3002,5,8,incluida,incluida,teste,treino
+leaf miner/leaf miner1121_.jpg,leaf_miner,G3050,G3002,5,8,incluida,incluida,teste,treino
+leaf miner/leaf miner1132_.jpg,leaf_miner,G3060,G3013,1,3,incluida,incluida,teste,teste
+leaf miner/leaf miner1133_.jpg,leaf_miner,G3061,G3013,2,3,incluida,incluida,teste,teste
+leaf miner/leaf miner1134_.jpg,leaf_miner,G3061,G3013,2,3,incluida,incluida,teste,teste
+leaf miner/leaf miner1184_.jpg,leaf_miner,G3102,G3054,1,3,incluida,incluida,validacao,validacao
+leaf miner/leaf miner1185_.jpg,leaf_miner,G3103,G3054,2,3,incluida,incluida,validacao,validacao
+leaf miner/leaf miner1186_.jpg,leaf_miner,G3103,G3054,2,3,incluida,incluida,validacao,validacao
+leaf miner/leaf miner1199_.jpg,leaf_miner,G3115,G3066,1,2,incluida,incluida,validacao,treino
+leaf miner/leaf miner1200_.jpg,leaf_miner,G3118,G3066,1,2,incluida,incluida,treino,treino
+leaf miner/leaf miner1211_.jpg,leaf_miner,G3128,G3078,1,3,incluida,incluida,treino,treino
+leaf miner/leaf miner1212_.jpg,leaf_miner,G3129,G3078,2,3,incluida,incluida,treino,treino
+leaf miner/leaf miner1213_.jpg,leaf_miner,G3129,G3078,2,3,incluida,incluida,treino,treino
+leaf miner/leaf miner1225_.jpg,leaf_miner,G3140,G3089,1,2,incluida,incluida,treino,treino
+leaf miner/leaf miner1226_.jpg,leaf_miner,G3141,G3089,1,2,incluida,incluida,treino,treino
+leaf miner/leaf miner1227_.jpg,leaf_miner,G3142,G3090,1,2,incluida,incluida,treino,treino
+leaf miner/leaf miner1228_.jpg,leaf_miner,G3143,G3090,1,2,incluida,incluida,treino,treino
+leaf miner/leaf miner1245_.jpg,leaf_miner,G3158,G3105,2,3,incluida,incluida,treino,treino
+leaf miner/leaf miner1246_.jpg,leaf_miner,G3158,G3105,2,3,incluida,incluida,treino,treino
+leaf miner/leaf miner1247_.jpg,leaf_miner,G3159,G3105,1,3,incluida,incluida,treino,treino
+leaf miner/leaf miner1255_.jpg,leaf_miner,G3167,G3113,2,3,incluida,incluida,validacao,treino
+leaf miner/leaf miner1256_.jpg,leaf_miner,G3168,G3113,1,3,incluida,incluida,treino,treino
+leaf miner/leaf miner1257_.jpg,leaf_miner,G3167,G3113,2,3,incluida,incluida,validacao,treino
+leaf miner/leaf miner1293_.jpg,leaf_miner,G3199,G3144,2,3,incluida,incluida,treino,treino
+leaf miner/leaf miner1294_.jpg,leaf_miner,G3199,G3144,2,3,incluida,incluida,treino,treino
+leaf miner/leaf miner1295_.jpg,leaf_miner,G3200,G3144,1,3,incluida,incluida,treino,treino
+leaf miner/leaf miner1336_.jpg,leaf_miner,G3240,G3184,1,2,incluida,incluida,treino,treino
+leaf miner/leaf miner1337_.jpg,leaf_miner,G3241,G3184,1,2,incluida,incluida,treino,treino
+leaf miner/leaf miner395_.jpg,leaf_miner,G3521,G3464,1,2,incluida,incluida,teste,treino
+leaf miner/leaf miner397_.jpg,leaf_miner,G3523,G3464,1,2,incluida,incluida,treino,treino
+leaf miner/leaf miner486_.jpg,leaf_miner,G3615,G3557,1,2,incluida,incluida,treino,treino
+leaf miner/leaf miner487_.jpg,leaf_miner,G3616,G3557,1,2,incluida,incluida,validacao,treino
+leaf miner/leaf miner652_.jpg,leaf_miner,G3791,G3732,1,2,incluida,incluida,treino,treino
+leaf miner/leaf miner653_.jpg,leaf_miner,G3792,G3732,1,2,incluida,incluida,treino,treino
+red rust/red rust1323_.jpg,red_rust,G4489,G4429,1,2,incluida,incluida,treino,treino
+red rust/red rust1324_.jpg,red_rust,G4490,G4429,1,2,incluida,incluida,treino,treino
+red rust/red rust1344_.jpg,red_rust,G4506,G4445,3,4,incluida,incluida,treino,treino
+red rust/red rust1345_.jpg,red_rust,G4506,G4445,3,4,incluida,incluida,treino,treino
+red rust/red rust1367_.jpg,red_rust,G4523,G4462,2,3,incluida,incluida,treino,treino
+red rust/red rust1368_.jpg,red_rust,G4523,G4462,2,3,incluida,incluida,treino,treino
+red rust/red rust1369_.jpg,red_rust,G4524,G4462,1,3,incluida,incluida,treino,treino
+red rust/red rust1398_.jpg,red_rust,G4551,G4489,1,2,incluida,incluida,treino,treino
+red rust/red rust1399_.jpg,red_rust,G4552,G4489,1,2,incluida,incluida,treino,treino
+red rust/red rust1439_.jpg,red_rust,G4586,G4523,1,2,incluida,incluida,teste,treino
+red rust/red rust1440_.jpg,red_rust,G4587,G4523,1,2,incluida,incluida,treino,treino
+red rust/red rust1459_.jpg,red_rust,G4606,G4542,1,2,incluida,incluida,teste,treino
+red rust/red rust1460_.jpg,red_rust,G4607,G4542,1,2,incluida,incluida,treino,treino
+red rust/red rust1462_.jpg,red_rust,G4609,G4544,1,3,incluida,incluida,treino,treino
+red rust/red rust1463_.jpg,red_rust,G4610,G4544,2,3,incluida,incluida,treino,treino
+red rust/red rust1464_.jpg,red_rust,G4610,G4544,2,3,incluida,incluida,treino,treino
+red rust/red rust1474_.jpg,red_rust,G4619,G4553,1,2,incluida,incluida,treino,treino
+red rust/red rust1475_.jpg,red_rust,G4620,G4553,1,2,incluida,incluida,treino,treino
+red rust/red rust1477_.jpg,red_rust,G4622,G4555,1,2,incluida,incluida,treino,treino
+red rust/red rust1478_.jpg,red_rust,G4623,G4555,1,2,incluida,incluida,treino,treino
+red rust/red rust1488_.jpg,red_rust,G4631,G4563,1,2,incluida,incluida,treino,treino
+red rust/red rust1489_.jpg,red_rust,G4632,G4563,1,2,incluida,incluida,teste,treino
+red rust/red rust1533_.jpg,red_rust,G4674,G4605,1,4,incluida,incluida,teste,teste
+red rust/red rust1534_.jpg,red_rust,G4675,G4605,3,4,incluida,incluida,teste,teste
+red rust/red rust1535_.jpg,red_rust,G4675,G4605,3,4,incluida,incluida,teste,teste
+red rust/red rust1536_.jpg,red_rust,G4675,G4605,3,4,incluida,incluida,teste,teste
+red rust/red rust1543_.jpg,red_rust,G4681,G4611,1,2,incluida,incluida,teste,validacao
+red rust/red rust1544_.jpg,red_rust,G4682,G4611,1,2,incluida,incluida,validacao,validacao
+red rust/red rust1590_.jpg,red_rust,G4721,G4650,2,3,incluida,incluida,validacao,validacao
+red rust/red rust1591_.jpg,red_rust,G4721,G4650,2,3,incluida,incluida,validacao,validacao
+red rust/red rust1592_.jpg,red_rust,G4722,G4650,1,3,incluida,incluida,teste,validacao
+red rust/red rust1631_.jpg,red_rust,G4760,G4688,1,2,incluida,incluida,treino,treino
+red rust/red rust1632_.jpg,red_rust,G4761,G4688,1,2,incluida,incluida,treino,treino
+red rust/red rust1670_.jpg,red_rust,G4801,G4728,6,7,incluida,incluida,treino,treino
+red rust/red rust1671_.jpg,red_rust,G4801,G4728,6,7,incluida,incluida,treino,treino
+red rust/red rust1672_.jpg,red_rust,G4801,G4728,6,7,incluida,incluida,treino,treino
+red rust/red rust1673_.jpg,red_rust,G4801,G4728,6,7,incluida,incluida,treino,treino
+red rust/red rust1674_.jpg,red_rust,G4801,G4728,6,7,incluida,incluida,treino,treino
+red rust/red rust1675_.jpg,red_rust,G4801,G4728,6,7,incluida,incluida,treino,treino
+red rust/red rust1676_.jpg,red_rust,G4802,G4728,1,7,incluida,incluida,treino,treino
+red rust/red rust1680_.jpg,red_rust,G4806,G4445,1,4,incluida,incluida,treino,treino
+red rust/red rust1681_.jpg,red_rust,G4506,G4445,3,4,excluida,excluida,,
+red rust/red rust275_.jpg,red_rust,G4918,G4843,1,2,incluida,incluida,teste,validacao
+red rust/red rust277_.jpg,red_rust,G4920,G4843,1,2,incluida,incluida,validacao,validacao
+red rust/red rust429_.jpg,red_rust,G5078,G5002,1,2,incluida,incluida,treino,treino
+red rust/red rust430_.jpg,red_rust,G5080,G5002,1,2,incluida,incluida,treino,treino
+red rust/red rust672_.jpg,red_rust,G5332,G5255,1,2,incluida,incluida,validacao,treino
+red rust/red rust673_.jpg,red_rust,G5333,G5255,1,2,incluida,incluida,treino,treino
+red rust/red rust742_.jpg,red_rust,G5404,G5326,1,2,incluida,incluida,treino,treino
+red rust/red rust743_.jpg,red_rust,G5405,G5326,1,2,incluida,incluida,treino,treino
+red rust/red rust808_.jpg,red_rust,G5472,G5393,2,3,incluida,incluida,teste,treino
+red rust/red rust809_.jpg,red_rust,G5472,G5393,2,3,incluida,incluida,teste,treino
+red rust/red rust810_.jpg,red_rust,G5474,G5393,1,3,incluida,incluida,treino,treino
+red rust/red rust821_.jpg,red_rust,G5486,G5406,1,2,incluida,incluida,teste,treino
+red rust/red rust823_.jpg,red_rust,G5488,G5406,1,2,incluida,incluida,treino,treino
+red rust/red rust923_.jpg,red_rust,G5584,G5503,1,2,incluida,incluida,treino,treino
+red rust/red rust925_.jpg,red_rust,G5586,G5503,1,2,incluida,incluida,teste,treino

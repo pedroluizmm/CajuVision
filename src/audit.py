@@ -308,6 +308,119 @@ def correlacao_detalhes(detalhes: np.ndarray, pares: pd.DataFrame) -> np.ndarray
     return saida
 
 
+def similaridade_deslocada(
+    detalhes: np.ndarray, i, j, max_desloc: int = 3, lote: int = 2000
+) -> tuple[np.ndarray, np.ndarray]:
+    """Correlação de detalhes tolerante a pequenos deslocamentos (evidência complementar de recaptura).
+
+    Para cada par (i[k], j[k]), devolve o máximo da correlação de Pearson entre os detalhes de A e de B
+    sobre as 8 simetrias D4 de B e todos os deslocamentos inteiros |dy|, |dx| ≤ `max_desloc`, calculada
+    só na região sobreposta. Diferente de `correlacao_detalhes`, não depende da simetria escolhida pelo
+    pHash e tolera o pequeno reenquadramento típico de fotos tiradas em sequência.
+
+    Devolve (similaridade, alinhamento): alinhamento[k] = (simetria aplicada a B, dy, dx).
+    Escore alto é **candidato** à revisão visual, não prova de mesma cena (docs/METHODOLOGY.md §4.12).
+    """
+    i, j = np.asarray(i, dtype=np.int64), np.asarray(j, dtype=np.int64)
+    if i.shape != j.shape or i.ndim != 1:
+        raise ValueError("i e j devem ser vetores 1D de mesmo tamanho")
+    if detalhes.ndim != 3 or detalhes.shape[1] != detalhes.shape[2]:
+        raise ValueError("detalhes deve ter forma (n, lado, lado)")
+    lado = detalhes.shape[1]
+    if not 0 <= max_desloc < lado // 2:
+        raise ValueError("max_desloc fora do intervalo")
+    melhor = np.full(len(i), -1.0, dtype=np.float32)
+    alinhamento = np.zeros((len(i), 3), dtype=np.int16)
+    for ini in range(0, len(i), lote):
+        fim = min(ini + lote, len(i))
+        a_todos = detalhes[i[ini:fim]].astype(np.float32)
+        b_base = detalhes[j[ini:fim]].astype(np.float32)
+        for s in range(8):
+            b_todos = np.rot90(np.flip(b_base, axis=2) if s >= 4 else b_base, s % 4, axes=(1, 2))
+            for dy in range(-max_desloc, max_desloc + 1):
+                for dx in range(-max_desloc, max_desloc + 1):
+                    a = a_todos[:, max(0, dy):lado + min(0, dy), max(0, dx):lado + min(0, dx)]
+                    b = b_todos[:, max(0, -dy):lado + min(0, -dy), max(0, -dx):lado + min(0, -dx)]
+                    a = a - a.mean(axis=(1, 2), keepdims=True)
+                    b = b - b.mean(axis=(1, 2), keepdims=True)
+                    denom = np.sqrt((a * a).sum(axis=(1, 2)) * (b * b).sum(axis=(1, 2)))
+                    r = np.where(denom > 0, (a * b).sum(axis=(1, 2)) / np.where(denom > 0, denom, 1), 0.0)
+                    trecho = melhor[ini:fim]
+                    sobe = r > trecho
+                    trecho[sobe] = r[sobe]
+                    alinhamento[ini:fim][sobe] = (s, dy, dx)
+    return melhor, alinhamento
+
+
+# --------------------------------------------------------------------------- vereditos de inspeção
+VEREDITOS_LIGAM = {"mesma_origem", "mesma_cena_provavel"}       # correspondência fotográfica
+VEREDITOS_NAO_LIGAM = {"distintas"}
+VEREDITOS_INCONCLUSIVOS = {"incerto", "inconclusivo"}
+
+
+def ligacoes_adjudicadas(vereditos: pd.DataFrame, politica_inconclusivo: str, preventivas=()) -> pd.DataFrame:
+    """Converte vereditos visuais **explícitos** em ligações de agrupamento (docs/METHODOLOGY.md D-036).
+
+    - `mesma_origem` / `mesma_cena_provavel` → liga (mesma cena fotográfica; não afirma identidade de planta);
+    - `distintas` → não liga (e não desfaz ligações automáticas: o agrupamento excessivo é conservador);
+    - `incerto` / `inconclusivo` (só entre rótulos iguais; entre rótulos diferentes nunca liga, pois
+      isolaria imagens sem evidência de conflito), conforme `politica_inconclusivo`:
+        * `"ligar"` — liga todos, por precaução;
+        * `"ligar_sequenciais"` — liga só os pares da mesma pasta com Δ do número do arquivo ≤ 2 (coluna
+          booleana `sequencial`), onde a calibração mostrou que recapturas predominam (§4.8);
+        * `"nao_ligar"` — não liga; o risco residual fica registrado.
+    `preventivas`: ids (coluna `id`) de pares **inconclusivos** de mesmo rótulo que o responsável decidiu ligar
+    por precaução, independentemente da política (D-041, opção C+). A ligação não afirma correspondência
+    fotográfica: o veredito continua `inconclusivo` e o motivo registra a decisão preventiva.
+    Qualquer outro valor levanta ValueError: nenhum veredito é inferido por exclusão.
+    Devolve caminho_a, caminho_b e motivo das ligações aceitas.
+    """
+    if politica_inconclusivo not in ("ligar", "ligar_sequenciais", "nao_ligar"):
+        raise ValueError("politica_inconclusivo deve ser 'ligar', 'ligar_sequenciais' ou 'nao_ligar'")
+    obrigatorias = {"caminho_a", "caminho_b", "rotulo_a", "rotulo_b", "veredito"}
+    if politica_inconclusivo == "ligar_sequenciais":
+        obrigatorias.add("sequencial")
+    preventivas = set(preventivas)
+    if preventivas:
+        obrigatorias.add("id")
+    if not obrigatorias <= set(vereditos.columns):
+        raise ValueError(f"colunas ausentes: {sorted(obrigatorias - set(vereditos.columns))}")
+    if politica_inconclusivo == "ligar_sequenciais" and not pd.api.types.is_bool_dtype(vereditos["sequencial"]):
+        # um CSV lido como texto traria "False", que astype(bool) converteria em True
+        raise ValueError("a coluna 'sequencial' deve ser booleana (converta 'True'/'False' lidos de CSV)")
+    validos = VEREDITOS_LIGAM | VEREDITOS_NAO_LIGAM | VEREDITOS_INCONCLUSIVOS
+    desconhecidos = sorted(set(vereditos["veredito"]) - validos)
+    if desconhecidos:
+        raise ValueError(f"vereditos desconhecidos ou vazios: {desconhecidos}")
+    liga = vereditos["veredito"].isin(VEREDITOS_LIGAM)
+    inconclusivo = vereditos["veredito"].isin(VEREDITOS_INCONCLUSIVOS) & (vereditos["rotulo_a"] == vereditos["rotulo_b"])
+    if politica_inconclusivo == "ligar":
+        liga |= inconclusivo
+    elif politica_inconclusivo == "ligar_sequenciais":
+        liga |= inconclusivo & vereditos["sequencial"].astype(bool)
+    preventiva = pd.Series(False, index=vereditos.index)
+    if preventivas:
+        faltam = sorted(preventivas - set(vereditos["id"]))
+        if faltam:
+            raise ValueError(f"ligações preventivas com ids inexistentes: {faltam}")
+        preventiva = vereditos["id"].isin(preventivas)
+        if (vereditos["id"][preventiva].duplicated()).any():
+            raise ValueError("ids de ligações preventivas repetidos nos vereditos")
+        if not inconclusivo[preventiva].all():
+            # só pares inconclusivos de mesmo rótulo: uma ligação preventiva nunca contradiz um veredito
+            # explícito nem isola imagens de classes diferentes
+            raise ValueError("ligação preventiva só se aplica a pares inconclusivos de mesmo rótulo")
+        liga |= preventiva
+    aceitas = vereditos.loc[liga, ["caminho_a", "caminho_b", "veredito"]]
+    motivo = np.select(
+        [aceitas["veredito"].isin(VEREDITOS_LIGAM).to_numpy(), preventiva[liga].to_numpy()],
+        ["adjudicado_mesma_cena", "adjudicado_inconclusivo_preventivo"],
+        "adjudicado_inconclusivo_precaucao",
+    )
+    return pd.DataFrame({"caminho_a": aceitas["caminho_a"].to_numpy(), "caminho_b": aceitas["caminho_b"].to_numpy(),
+                         "motivo": motivo})
+
+
 # --------------------------------------------------------------------------- inspeção de imagens
 def caracteristicas_visuais(rgb: Image.Image) -> dict[str, float]:
     """Estatísticas de cor de uma miniatura 64×64: periferia (4 faixas), centro e global.
@@ -363,9 +476,14 @@ def inspecionar_imagem(caminho: str | pathlib.Path) -> dict:
     """Decodifica integralmente um arquivo e extrai integridade, formato, dimensões, EXIF,
     parâmetros de codificação, SHA-256 do arquivo e dos pixels, pHash D4 e características visuais.
 
-    Nunca levanta exceção por imagem inválida: devolve valido=False e a mensagem de erro.
+    Nunca levanta exceção por imagem individual. Distingue dois tipos de falha no campo `erro`:
+    - `acesso: ...` — o arquivo não pôde ser lido (ausente, sem permissão); bytes e SHA-256 ficam vazios;
+    - `decodificacao: ...` — o arquivo foi lido, mas não é uma imagem íntegra.
     """
-    dados = pathlib.Path(caminho).read_bytes()
+    try:
+        dados = pathlib.Path(caminho).read_bytes()
+    except OSError as e:
+        return {"bytes": 0, "sha256": "", "valido": False, "erro": f"acesso: {type(e).__name__}: {e}"}
     r: dict = {"bytes": len(dados), "sha256": hashlib.sha256(dados).hexdigest(), "valido": False, "erro": ""}
     try:
         with Image.open(io.BytesIO(dados)) as im:
@@ -393,7 +511,7 @@ def inspecionar_imagem(caminho: str | pathlib.Path) -> dict:
             r.update(caracteristicas_visuais(rgb))
             r["valido"] = True
     except (UnidentifiedImageError, OSError, SyntaxError, ValueError, Image.DecompressionBombError) as e:
-        r["erro"] = f"{type(e).__name__}: {e}"
+        r["erro"] = f"decodificacao: {type(e).__name__}: {e}"
     return r
 
 
@@ -412,7 +530,9 @@ def salvar_folha_de_pares(
     para revisão humana dos vereditos.
 
     A imagem B (ou A, conforme a coluna `lado`) é alinhada pela simetria indicada. Colunas exigidas:
-    caminho_a, caminho_b, distancia, simetria, lado, rotulo_a, rotulo_b; `veredito` é opcional.
+    caminho_a, caminho_b, distancia, simetria, lado, rotulo_a, rotulo_b. Opcionais: `veredito` e
+    `texto_extra` (linhas adicionais separadas por '\\n', ex.: escore, fundamento e ação recomendada).
+    O rodapé (créditos e licença) é quebrado em linhas para caber inteiro na largura da folha.
     """
     from PIL import ImageDraw, ImageFont
 
@@ -427,8 +547,13 @@ def salvar_folha_de_pares(
         fonte = ImageFont.truetype(font_manager.findfont("DejaVu Sans"), 12)
     except (ImportError, OSError):
         fonte = ImageFont.load_default(size=13)
-    alt_linha, larg_txt, topo = lado + 12, 360, 34
-    folha = Image.new("RGB", (2 * lado + 24 + larg_txt, topo + len(pares) * alt_linha + 34), fundo)
+    extra = "texto_extra" in pares.columns
+    n_linhas = 5 + (max((len(str(t).split("\n")) for t in pares["texto_extra"]), default=0) if extra else 0)
+    alt_linha, larg_txt, topo = max(lado, 6 + n_linhas * 18) + 12, (520 if extra else 360), 34
+    largura = 2 * lado + 24 + larg_txt
+    medida = ImageDraw.Draw(Image.new("RGB", (1, 1)))
+    linhas_rodape = _quebrar_texto(rodape, fonte, largura - 16, medida)
+    folha = Image.new("RGB", (largura, topo + len(pares) * alt_linha + 10 + 18 * len(linhas_rodape)), fundo)
     d = ImageDraw.Draw(folha)
     d.text((8, 8), titulo, fill=tinta, font=fonte)
     for k, r in enumerate(pares.itertuples(index=False)):
@@ -446,13 +571,32 @@ def salvar_folha_de_pares(
                   f"A: {r.caminho_a}", f"B: {r.caminho_b}", f"rótulos: {r.rotulo_a} / {r.rotulo_b}"]
         if "veredito" in pares.columns:
             linhas.append(f"veredito: {getattr(r, 'veredito')}")
+        if extra:
+            linhas += [t for t in str(getattr(r, "texto_extra")).split("\n") if t]
         for n, texto in enumerate(linhas):
             d.text((x, y + 6 + n * 18), texto, font=fonte, fill=alerta if (conflito and n == 3) else tinta)
-    d.text((8, folha.height - 24), rodape, fill=tinta, font=fonte)
+    for n, texto in enumerate(linhas_rodape):
+        d.text((8, folha.height - 8 - 18 * (len(linhas_rodape) - n)), texto, fill=tinta, font=fonte)
     destino.parent.mkdir(parents=True, exist_ok=True)
     jpeg = {"quality": 85} if destino.suffix.lower() in (".jpg", ".jpeg") else {}
     folha.save(destino, optimize=True, **jpeg)   # JPEG reduz muito o tamanho de folhas com fotografias
     return destino
+
+
+def _quebrar_texto(texto: str, fonte, largura_px: int, desenho) -> list[str]:
+    """Quebra `texto` (respeitando '\\n') em linhas que cabem em `largura_px` com a fonte dada."""
+    linhas = []
+    for paragrafo in texto.split("\n"):
+        atual = ""
+        for palavra in paragrafo.split(" "):
+            tentativa = f"{atual} {palavra}".strip()
+            if atual and desenho.textlength(tentativa, font=fonte) > largura_px:
+                linhas.append(atual)
+                atual = palavra
+            else:
+                atual = tentativa
+        linhas.append(atual)
+    return linhas
 
 
 # --------------------------------------------------------------------------- política de duplicatas
@@ -464,6 +608,12 @@ def aplicar_politica_duplicatas(df: pd.DataFrame) -> pd.DataFrame:
       e exclui as demais, apontando a representante em `duplicata_de`;
     - duplicatas exatas com rótulos conflitantes → exclui todas.
     Quase-duplicatas não são tratadas aqui: viram grupos (não são excluídas).
+
+    As duplicatas formam **classes de equivalência** pela união de "mesmo SHA-256 de arquivo" e "mesmo
+    SHA-256 de pixels", calculadas antes de qualquer decisão de rótulo. Assim, uma recodificação dos
+    mesmos pixels nunca escapa da exclusão de um conflito detectado pelo hash do arquivo (auditoria A08).
+    O motivo informa se a imagem coincide com a representante (ou, num conflito, com outra imagem da
+    classe) no arquivo (`duplicata_exata_arquivo_*`) ou só nos pixels (`duplicata_exata_pixels_*`).
     """
     obrigatorias = {"caminho", "rotulo", "sha256", "sha256_pixels", "valido", "erro"}
     if not obrigatorias <= set(df.columns):
@@ -474,20 +624,35 @@ def aplicar_politica_duplicatas(df: pd.DataFrame) -> pd.DataFrame:
     out.loc[invalida, "status"] = "excluida"
     out.loc[invalida, "motivo"] = "imagem_invalida: " + out.loc[invalida, "erro"].astype(str)
 
-    for coluna, nome in (("sha256", "duplicata_exata_arquivo"), ("sha256_pixels", "duplicata_exata_pixels")):
-        ativos = out[out["status"] == "incluida"]
-        for _, bloco in ativos.groupby(coluna):
-            if len(bloco) < 2:
-                continue
-            if bloco["rotulo"].nunique() > 1:
-                out.loc[bloco.index, "status"] = "excluida"
-                out.loc[bloco.index, "motivo"] = f"{nome}_rotulos_conflitantes"
-                continue
-            representante = bloco["caminho"].min()
-            outros = bloco.index[bloco["caminho"] != representante]
-            out.loc[outros, "status"] = "excluida"
-            out.loc[outros, "motivo"] = f"{nome}_mesmo_rotulo"
-            out.loc[outros, "duplicata_de"] = representante
+    validas = out[~invalida]
+    for coluna in ("sha256", "sha256_pixels", "caminho"):
+        vazias = validas[coluna].isna() | (validas[coluna].astype(str).str.strip() == "")
+        if vazias.any():
+            raise ValueError(f"{int(vazias.sum())} imagens válidas sem '{coluna}'")
+    posicao = {indice: n for n, indice in enumerate(validas.index)}
+    arestas = []
+    for coluna in ("sha256", "sha256_pixels"):
+        for _, bloco in validas.groupby(coluna):
+            membros = [posicao[x] for x in bloco.index]
+            arestas += [(membros[0], outro) for outro in membros[1:]]
+    componente = agrupar(len(validas), arestas)
+
+    for c in np.unique(componente):
+        bloco = validas[componente == c]
+        if len(bloco) < 2:
+            continue
+        if bloco["rotulo"].nunique() > 1:
+            repetido = bloco["sha256"].map(bloco["sha256"].value_counts()) > 1   # coincide com outra no arquivo
+            out.loc[bloco.index, "status"] = "excluida"
+            out.loc[bloco.index, "motivo"] = [
+                f"duplicata_exata_{'arquivo' if r else 'pixels'}_rotulos_conflitantes" for r in repetido]
+            continue
+        rep = bloco.loc[bloco["caminho"] == bloco["caminho"].min()].iloc[0]
+        outros = bloco[bloco["caminho"] != rep["caminho"]]
+        tipo = np.where(outros["sha256"] == rep["sha256"], "arquivo", "pixels")
+        out.loc[outros.index, "status"] = "excluida"
+        out.loc[outros.index, "motivo"] = [f"duplicata_exata_{t}_mesmo_rotulo" for t in tipo]
+        out.loc[outros.index, "duplicata_de"] = rep["caminho"]
     return out
 
 

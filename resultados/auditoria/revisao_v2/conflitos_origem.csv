@@ -1,0 +1,46 @@
+caminho_a,caminho_b,veredito,lista_forma,lista_cor,phash,correlacao_detalhes,distancia_cor_16x16
+anthracnose/anthracnose410_.jpg,healthy/healthy1307_.jpg,distintas,True,False,2,0.5159,
+anthracnose/anthracnose442_.jpg,leaf miner/leaf miner1351_.jpg,distintas,True,False,2,0.3388,
+anthracnose/anthracnose334_.jpg,healthy/healthy1336_.jpg,distintas,True,False,2,0.3281,
+anthracnose/anthracnose795_.jpg,leaf miner/leaf miner304_.jpg,distintas,True,False,2,0.3093,
+anthracnose/anthracnose1657_.jpg,red rust/red rust524_.jpg,distintas,True,False,2,0.2303,
+anthracnose/anthracnose319_.jpg,healthy/healthy1336_.jpg,distintas,True,False,2,0.2211,
+leaf miner/leaf miner165_.jpg,red rust/red rust21_.jpg,distintas,True,False,2,0.212,
+anthracnose/anthracnose430_.jpg,leaf miner/leaf miner1371_.jpg,distintas,True,False,2,0.1942,
+anthracnose/anthracnose414_.jpg,leaf miner/leaf miner274_.jpg,distintas,True,False,2,0.1918,
+leaf miner/leaf miner548_.jpg,red rust/red rust709_.jpg,distintas,True,False,2,0.0906,
+anthracnose/anthracnose1709_.jpg,healthy/healthy1336_.jpg,distintas,True,False,4,0.5526,
+anthracnose/anthracnose1675_.jpg,healthy/healthy1310_.jpg,distintas,True,False,4,0.5339,
+anthracnose/anthracnose741_.jpg,healthy/healthy527_.jpg,distintas,True,False,6,0.5007,
+anthracnose/anthracnose1669_.jpg,healthy/healthy591_.jpg,distintas,True,False,8,0.5432,
+healthy/healthy1289_.jpg,red rust/red rust1671_.jpg,distintas,True,False,8,0.5358,
+anthracnose/anthracnose365_.jpg,healthy/healthy1299_.jpg,distintas,True,False,8,0.5177,
+anthracnose/anthracnose321_.jpg,healthy/healthy1300_.jpg,distintas,True,False,8,0.5118,
+anthracnose/anthracnose837_.jpg,healthy/healthy519_.jpg,distintas,True,False,10,0.5894,
+anthracnose/anthracnose1670_.jpg,healthy/healthy832_.jpg,distintas,True,False,10,0.5587,
+anthracnose/anthracnose1710_.jpg,healthy/healthy1335_.jpg,distintas,True,True,10,0.5229,0.0718
+anthracnose/anthracnose398_.jpg,healthy/healthy1326_.jpg,distintas,True,False,10,0.5168,
+anthracnose/anthracnose295_.jpg,healthy/healthy1341_.jpg,distintas,True,False,10,0.5058,
+anthracnose/anthracnose1157_.jpg,leaf miner/leaf miner808_.jpg,distintas,False,True,10,,0.0651
+anthracnose/anthracnose247_.jpg,healthy/healthy519_.jpg,distintas,False,True,12,,0.0676
+anthracnose/anthracnose235_.jpg,healthy/healthy519_.jpg,distintas,False,True,12,,0.0681
+anthracnose/anthracnose1640_.jpg,healthy/healthy1304_.jpg,distintas,False,True,10,,0.0705
+anthracnose/anthracnose259_.jpg,healthy/healthy519_.jpg,distintas,False,True,10,,0.0746
+anthracnose/anthracnose221_.jpg,healthy/healthy519_.jpg,distintas,False,True,10,,0.0753
+anthracnose/anthracnose309_.jpg,healthy/healthy516_.jpg,distintas,False,True,12,,0.0754
+anthracnose/anthracnose252_.jpg,healthy/healthy522_.jpg,distintas,False,True,6,,0.0768
+anthracnose/anthracnose1651_.jpg,leaf miner/leaf miner1355_.jpg,distintas,False,True,8,,0.0785
+leaf miner/leaf miner808_.jpg,red rust/red rust845_.jpg,distintas,False,True,12,,0.0785
+anthracnose/anthracnose835_.jpg,leaf miner/leaf miner400_.jpg,distintas,False,True,10,,0.0786
+anthracnose/anthracnose276_.jpg,healthy/healthy522_.jpg,distintas,False,True,12,,0.0787
+anthracnose/anthracnose151_.jpg,healthy/healthy514_.jpg,distintas,False,True,12,,0.0799
+anthracnose/anthracnose1708_.jpg,healthy/healthy1345_.jpg,distintas,False,True,10,,0.0808
+anthracnose/anthracnose1674_.jpg,healthy/healthy1303_.jpg,distintas,False,True,12,,0.0808
+leaf miner/leaf miner371_.jpg,red rust/red rust274_.jpg,distintas,False,True,12,,0.0811
+anthracnose/anthracnose227_.jpg,healthy/healthy519_.jpg,distintas,False,True,12,,0.0813
+anthracnose/anthracnose1643_.jpg,leaf miner/leaf miner1355_.jpg,distintas,False,True,8,,0.0813
+anthracnose/anthracnose1677_.jpg,healthy/healthy835_.jpg,distintas,False,True,12,,0.0819
+anthracnose/anthracnose770_.jpg,healthy/healthy782_.jpg,mesma_origem,True,True,6,0.5346,0.044
+anthracnose/anthracnose770_.jpg,healthy/healthy783_.jpg,mesma_origem,False,True,10,,0.0568
+anthracnose/anthracnose1435_.jpg,leaf miner/leaf miner1101_.jpg,mesma_origem,False,True,6,,0.0644
+anthracnose/anthracnose1382_.jpg,healthy/healthy1212_.jpg,mesma_origem,False,True,8,,0.0673

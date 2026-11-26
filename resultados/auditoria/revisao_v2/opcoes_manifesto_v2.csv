@@ -1,0 +1,4 @@
+opcao,politica_inconclusivo,sha256_manifesto,ligacoes_total,ligacoes_adjudicadas,grupos,grupos_2mais,maior_grupo,incluidas,isoladas,excluidas,treino,validacao,teste,mudam_de_conjunto,entram_no_teste,pares_adjudicados_que_cruzavam_conjuntos_e_agora_juntos
+A,ligar,cacb65410a94c6eb566f8bcf81ed9d80561c05c396206a14617a2099a456a465,1092,191,5555,680,98,6540,8,1,4632,968,940,72,0,77
+B,nao_ligar,986b22904793ff8e648372a3bbbb393209b921f684e4beea78e2a26a464e6ef1,1012,111,5609,692,11,6540,8,1,4591,987,962,29,0,27
+C,ligar_sequenciais,cae7abcea78ad23559dec94bee3e20c393cf08fa72ce0b0411502ff8c9d93083,1039,138,5584,704,11,6540,8,1,4613,983,944,59,0,46

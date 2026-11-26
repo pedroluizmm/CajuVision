@@ -39,6 +39,20 @@ def test_inspecionar_imagem_valida_e_invalidas(tmp_path):
         assert r["valido"] is False and r["erro"], nome
 
 
+def test_inspecao_distingue_falha_de_acesso_e_nao_interrompe_o_lote(tmp_path):
+    """Regressão (auditoria Codex, §8): arquivo ausente ou ilegível não pode derrubar o lote."""
+    ok = tmp_path / "ok.jpg"
+    _imagem_estruturada(11).save(ok, quality=90)
+    (tmp_path / "pasta.jpg").mkdir()                      # caminho que existe mas não é arquivo legível
+    caminhos = [ok, tmp_path / "ausente.jpg", tmp_path / "pasta.jpg"]
+    r = audit.inspecionar_imagens(caminhos, trabalhadores=2)
+    assert r["valido"].tolist() == [True, False, False]
+    assert r.loc[1, "erro"].startswith("acesso:") and r.loc[2, "erro"].startswith("acesso:")
+    assert r.loc[1, "sha256"] == "" and r.loc[1, "bytes"] == 0
+    (tmp_path / "texto.jpg").write_bytes(b"nao e imagem")
+    assert audit.inspecionar_imagem(tmp_path / "texto.jpg")["erro"].startswith("decodificacao:")
+
+
 def test_hash_de_pixels_ignora_metadados_do_arquivo(tmp_path):
     img = _imagem_estruturada(2)
     info = PngImagePlugin.PngInfo()
@@ -140,6 +154,75 @@ def test_correlacao_detalhes_reconhece_mesma_foto_girada():
         audit.correlacao_detalhes(D, pd.DataFrame([{"i": 0, "j": 1}]))
 
 
+def test_similaridade_deslocada_tolera_reenquadramento_e_rotacao():
+    """Recaptura com pequeno deslocamento (e girada) deve pontuar alto; imagens independentes, baixo."""
+    cena = _imagem_estruturada(12, lado=176)
+    base = cena.crop((0, 0, 160, 160))
+    deslocada = cena.crop((6, 4, 166, 164))                                  # reenquadramento de poucos pixels
+    girada = audit.aplicar_simetria(cena.crop((4, 6, 164, 166)), 1)
+    D = audit.detalhes_alta_frequencia([base, deslocada, girada, _imagem_estruturada(13, lado=160)], lado=48, raio=2)
+    sim, alinh = audit.similaridade_deslocada(D, [0, 0, 0], [1, 2, 3], max_desloc=3)
+    assert sim[0] > 0.8 and sim[1] > 0.8 and sim[2] < 0.5
+    assert alinh[1, 0] in (3, 1), "a rotação de 90° deve ser reconhecida pela simetria aplicada a B"
+    sem_desloc, _ = audit.similaridade_deslocada(D, [0], [1], max_desloc=0)
+    assert sim[0] >= sem_desloc[0]
+    with pytest.raises(ValueError):
+        audit.similaridade_deslocada(D, [0, 1], [1], max_desloc=3)
+
+
+def test_ligacoes_adjudicadas_exigem_vereditos_explicitos():
+    """Regressão (A02): só vereditos explícitos ligam; 'incerto' nunca é tratado como confirmado por exclusão."""
+    v = pd.DataFrame([
+        dict(caminho_a="a1", caminho_b="a2", rotulo_a="x", rotulo_b="x", veredito="mesma_origem"),
+        dict(caminho_a="a3", caminho_b="a4", rotulo_a="x", rotulo_b="x", veredito="mesma_cena_provavel"),
+        dict(caminho_a="a5", caminho_b="a6", rotulo_a="x", rotulo_b="x", veredito="distintas"),
+        dict(caminho_a="a7", caminho_b="a8", rotulo_a="x", rotulo_b="x", veredito="incerto"),
+        dict(caminho_a="a9", caminho_b="b1", rotulo_a="x", rotulo_b="y", veredito="inconclusivo"),
+    ])
+    sem = audit.ligacoes_adjudicadas(v, "nao_ligar")
+    assert set(zip(sem.caminho_a, sem.caminho_b)) == {("a1", "a2"), ("a3", "a4")}
+    com = audit.ligacoes_adjudicadas(v, "ligar")
+    assert ("a7", "a8") in set(zip(com.caminho_a, com.caminho_b))
+    assert ("a9", "b1") not in set(zip(com.caminho_a, com.caminho_b)), "inconclusivo entre classes não isola imagens"
+    assert set(com.motivo) == {"adjudicado_mesma_cena", "adjudicado_inconclusivo_precaucao"}
+    seq = audit.ligacoes_adjudicadas(v.assign(sequencial=[True, False, False, False, True]), "ligar_sequenciais")
+    assert ("a7", "a8") not in set(zip(seq.caminho_a, seq.caminho_b)), "inconclusivo não sequencial não liga"
+    seq = audit.ligacoes_adjudicadas(v.assign(sequencial=[False, False, False, True, True]), "ligar_sequenciais")
+    assert set(zip(seq.caminho_a, seq.caminho_b)) == {("a1", "a2"), ("a3", "a4"), ("a7", "a8")}
+    with pytest.raises(ValueError, match="sequencial"):
+        audit.ligacoes_adjudicadas(v, "ligar_sequenciais")
+    # 'sequencial' lido de CSV como texto: "False" não pode virar True (todos os inconclusivos seriam ligados)
+    with pytest.raises(ValueError, match="booleana"):
+        audit.ligacoes_adjudicadas(v.assign(sequencial=["True", "False", "False", "False", "True"]), "ligar_sequenciais")
+    for invalido in ("", "talvez"):
+        with pytest.raises(ValueError, match="vereditos desconhecidos"):
+            audit.ligacoes_adjudicadas(v.assign(veredito=invalido), "ligar")
+    with pytest.raises(ValueError):
+        audit.ligacoes_adjudicadas(v, "depende")
+
+
+def test_ligacoes_preventivas_so_para_inconclusivos_de_mesmo_rotulo():
+    """D-041 (opção C+): o responsável liga por precaução pares inconclusivos não sequenciais, sem afirmar
+    correspondência fotográfica; a decisão nunca contradiz um veredito explícito nem cruza classes."""
+    v = pd.DataFrame([
+        dict(id="R1", caminho_a="a1", caminho_b="a2", rotulo_a="x", rotulo_b="x", veredito="inconclusivo", sequencial=False),
+        dict(id="R2", caminho_a="a3", caminho_b="a4", rotulo_a="x", rotulo_b="x", veredito="inconclusivo", sequencial=True),
+        dict(id="R3", caminho_a="a5", caminho_b="a6", rotulo_a="x", rotulo_b="x", veredito="distintas", sequencial=False),
+        dict(id="R4", caminho_a="a7", caminho_b="b1", rotulo_a="x", rotulo_b="y", veredito="inconclusivo", sequencial=False),
+    ])
+    sem = audit.ligacoes_adjudicadas(v, "ligar_sequenciais")
+    assert set(zip(sem.caminho_a, sem.caminho_b)) == {("a3", "a4")}
+    com = audit.ligacoes_adjudicadas(v, "ligar_sequenciais", preventivas={"R1"})
+    assert dict(zip(zip(com.caminho_a, com.caminho_b), com.motivo)) == {
+        ("a3", "a4"): "adjudicado_inconclusivo_precaucao", ("a1", "a2"): "adjudicado_inconclusivo_preventivo"}
+    for invalida, mensagem in (({"R3"}, "inconclusivos de mesmo rótulo"), ({"R4"}, "inconclusivos de mesmo rótulo"),
+                               ({"R9"}, "inexistentes")):
+        with pytest.raises(ValueError, match=mensagem):
+            audit.ligacoes_adjudicadas(v, "ligar_sequenciais", preventivas=invalida)
+    with pytest.raises(ValueError, match="'id'"):
+        audit.ligacoes_adjudicadas(v.drop(columns="id"), "ligar_sequenciais", preventivas={"R1"})
+
+
 def test_folha_de_pares_gera_png_e_valida_colunas(tmp_path):
     for nome, semente in (("a.jpg", 7), ("b.jpg", 8)):
         _imagem_estruturada(semente).save(tmp_path / nome)
@@ -150,6 +233,28 @@ def test_folha_de_pares_gera_png_e_valida_colunas(tmp_path):
         assert im.format == "PNG" and im.height > 140
     with pytest.raises(ValueError):
         audit.salvar_folha_de_pares(pares.drop(columns=["lado"]), tmp_path, tmp_path / "x.png", "t", "r")
+
+
+def test_rodape_de_creditos_nao_e_truncado(tmp_path):
+    """Regressão (A09): o crédito CC BY 4.0 precisa caber inteiro na folha, com quebra de linha."""
+    from PIL import ImageDraw, ImageFont
+
+    credito = ("Imagens: Mensah, P. K. et al. (2023), CCMT, Mendeley Data, v1, DOI 10.17632/bwh3zbpkpv.1. "
+               "Licença CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Alterações: redimensionamento "
+               "para exibição e alinhamento por rotação de 90° ou espelhamento.")
+    fonte = ImageFont.load_default(size=13)
+    desenho = ImageDraw.Draw(Image.new("RGB", (1, 1)))
+    linhas = audit._quebrar_texto(credito, fonte, 300, desenho)
+    assert len(linhas) > 1 and " ".join(linhas).split() == credito.split(), "nenhuma palavra pode se perder"
+    assert all(desenho.textlength(l, font=fonte) <= 300 for l in linhas if " " in l)
+    for nome, semente in (("a.jpg", 7), ("b.jpg", 8)):
+        _imagem_estruturada(semente).save(tmp_path / nome)
+    pares = pd.DataFrame([{"caminho_a": "a.jpg", "caminho_b": "b.jpg", "distancia": 3, "simetria": 0, "lado": "b",
+                           "rotulo_a": "x", "rotulo_b": "x", "texto_extra": "sim = 0,91\nação: ligar"}])
+    curta = audit.salvar_folha_de_pares(pares, tmp_path, tmp_path / "curta.png", "t", "crédito")
+    longa = audit.salvar_folha_de_pares(pares, tmp_path, tmp_path / "longa.png", "t", credito)
+    with Image.open(curta) as c, Image.open(longa) as l:
+        assert l.height > c.height, "um crédito longo deve ganhar linhas, não ser cortado"
 
 
 # --------------------------------------------------------------------------- política de duplicatas
@@ -173,6 +278,40 @@ def test_politica_de_duplicatas_exatas_e_por_pixels():
     assert r.loc["x/5.jpg", "motivo"] == "duplicata_exata_pixels_mesmo_rotulo"
     assert r.loc["z/1.jpg", "motivo"].startswith("imagem_invalida")
     assert len(r) == len(df), "nenhuma linha pode ser removida (exclusão é lógica)"
+
+
+def test_conflito_simultaneo_de_arquivo_e_pixels_exclui_a_recodificacao():
+    """Regressão (A08): dois arquivos idênticos com rótulos conflitantes e uma recodificação dos mesmos
+    pixels. Antes, a recodificação continuava incluída; agora a classe de equivalência inteira é excluída."""
+    linha = dict(valido=True, erro="")
+    df = pd.DataFrame([
+        dict(linha, caminho="x/1.jpg", rotulo="x", sha256="S1", sha256_pixels="P1"),
+        dict(linha, caminho="y/1.jpg", rotulo="y", sha256="S1", sha256_pixels="P1"),
+        dict(linha, caminho="x/2.jpg", rotulo="x", sha256="S2", sha256_pixels="P1"),   # recodificação
+        dict(linha, caminho="x/3.jpg", rotulo="x", sha256="S3", sha256_pixels="P3"),
+    ])
+    r = audit.aplicar_politica_duplicatas(df).set_index("caminho")
+    assert (r.loc[["x/1.jpg", "y/1.jpg", "x/2.jpg"], "status"] == "excluida").all()
+    assert r.loc["x/1.jpg", "motivo"] == "duplicata_exata_arquivo_rotulos_conflitantes"
+    assert r.loc["x/2.jpg", "motivo"] == "duplicata_exata_pixels_rotulos_conflitantes"
+    assert r.loc["x/3.jpg", "status"] == "incluida"
+    # Cadeia transitiva com o mesmo rótulo: arquivo igual a um, pixels iguais a outro → uma representante.
+    cadeia = pd.DataFrame([
+        dict(linha, caminho="z/1.jpg", rotulo="z", sha256="T1", sha256_pixels="Q1"),
+        dict(linha, caminho="z/2.jpg", rotulo="z", sha256="T1", sha256_pixels="Q1"),
+        dict(linha, caminho="z/3.jpg", rotulo="z", sha256="T3", sha256_pixels="Q1"),
+    ])
+    c = audit.aplicar_politica_duplicatas(cadeia).set_index("caminho")
+    assert c["status"].tolist() == ["incluida", "excluida", "excluida"]
+    assert c.loc["z/2.jpg", "motivo"].startswith("duplicata_exata_arquivo") and c.loc["z/3.jpg", "motivo"].startswith(
+        "duplicata_exata_pixels")
+    assert set(c.loc[["z/2.jpg", "z/3.jpg"], "duplicata_de"]) == {"z/1.jpg"}
+
+
+def test_politica_rejeita_imagem_valida_sem_hash():
+    df = pd.DataFrame([dict(caminho="x/1.jpg", rotulo="x", sha256="", sha256_pixels="P", valido=True, erro="")])
+    with pytest.raises(ValueError, match="sem 'sha256'"):
+        audit.aplicar_politica_duplicatas(df)
 
 
 # --------------------------------------------------------------------------- vazamento e atalhos

@@ -1,0 +1,10 @@
+características,nº de atributos,modelo,acuracia,acuracia_balanceada,f1_macro
+Aquisição (metadados do arquivo),8,baseline_majoritario,0.2608257804632427,0.2,0.08274760383386581
+Aquisição (metadados do arquivo),8,regressao_logistica,0.30513595166163143,0.36505551562537636,0.2741230586956903
+Aquisição (metadados do arquivo),8,gradient_boosting,0.3021148036253776,0.334860585304792,0.28777809048274866
+Periferia da imagem (faixa de 4 px),28,baseline_majoritario,0.2608257804632427,0.2,0.08274760383386581
+Periferia da imagem (faixa de 4 px),28,regressao_logistica,0.5629405840886204,0.5985688285088483,0.5602136550270702
+Periferia da imagem (faixa de 4 px),28,gradient_boosting,0.6807653575025177,0.6623417993272804,0.6728116718379448
+Centro da imagem (controle),8,baseline_majoritario,0.2608257804632427,0.2,0.08274760383386581
+Centro da imagem (controle),8,regressao_logistica,0.5901309164149043,0.6347752947957137,0.6034689901976015
+Centro da imagem (controle),8,gradient_boosting,0.67472306143001,0.6983458343663317,0.6927165367886416

@@ -89,6 +89,7 @@ Atividades P2 **nunca** atrasam P0 ou P1.
   | `src/audit.py` | Integridade, duplicatas e testes de atalho |
   | `src/evaluation.py` | Métricas, gráficos e Grad-CAM |
   | `src/inference.py` | Predição e contrato de saída |
+  | `src/execucao.py` | Execução remota (Colab), persistência, retomada e medição de custo; só infraestrutura (autorizado em 2026-11-26, METHODOLOGY D-046) |
 
 - Construção, compilação e treinamento das CNNs ficam **visíveis no notebook**, não escondidos em módulos.
 - Parâmetros vêm de `config.yaml`; caminhos são relativos à raiz do repositório.

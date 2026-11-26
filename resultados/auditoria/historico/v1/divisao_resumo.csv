@@ -1,0 +1,4 @@
+conjunto,imagens,grupos,% obtido,% alvo,desvio (p.p.)
+treino,4564,3964,69.79,70.0,-0.21
+validacao,993,849,15.18,15.0,0.18
+teste,983,850,15.03,15.0,0.03

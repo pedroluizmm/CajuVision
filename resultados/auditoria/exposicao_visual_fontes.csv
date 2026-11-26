@@ -1,0 +1,21 @@
+fonte,data,quem_viu,descricao,procedencia,imagens_exibidas,no_teste_v1,no_teste_cmais
+F01_eda_exemplos_por_classe,2026-11-24,notebook (Opus),Amostra de 30 imagens da EDA (Seção 2.5.1),resultados/auditoria/revisao_v2/amostra_eda_celula22.csv,30,4,4
+F02_figura_calibracao,2026-11-24,notebook (Opus),Figura de calibração (5 pares),"CajuVision.ipynb, célula cv-036",10,0,0
+F03_figura_conflitos,2026-11-24,notebook (Opus),Figura dos conflitos de rótulo confirmados,"CajuVision.ipynb, célula cv-041",6,0,0
+F04_folhas_inspecao_fase2,2026-11-24,Opus; Codex 24/11 (mosaico das mesmas folhas),Folhas de contato dos 123 pares da inspeção da Fase 2,resultados/auditoria/inspecao_visual.csv,213,24,18
+F05_folhas_revisao_v2,2026-11-25,Opus (folhas de trabalho e finais),22 folhas da revisão v2 (209 pares),resultados/auditoria/revisao_v2/adjudicacao_pares.csv,319,58,23
+F06_revisao_visual_codex,2026-11-26,Codex (revisão independente),"51 pares P1/P2 nos originais, com rotações e realce",sessão Codex 01a215cc-57e3-75c0-829c-fdeab3cef858,95,39,9
+X01_prototipo_exemplos,2026-11-24,Opus (exploração),Protótipo da figura de exemplos (3 classes × 6),sessão Opus c3a0bca1 (semente 42),18,2,2
+X02_folhas_calib_phash,2026-11-24,Opus (exploração),"Folhas calib_00_00, 01_02, 03_04 e 07_08 (pHash 0–8)",amostras_calibracao.csv (semente 42),59,7,5
+X03_folhas_pos_ncc,2026-11-24,Opus (exploração),Folhas pos_ncc_* (consecutivos por faixa de correlação),cand_ncc.pkl (semente 1),64,9,8
+X04_folha_neg_top,2026-11-24,Opus (exploração),Folha neg_top (8 pares entre classes de maior correlação),cand_ncc.pkl,16,2,2
+X05_folha_resto_top,2026-11-24,Opus (exploração),Folha resto_top (10 pares distantes na sequência),cand_ncc.pkl,16,2,0
+X06_folha_cons_d12_16,2026-11-24,Opus (exploração),Folha cons_d12_16 (8 consecutivos com pHash 12–16),validas.pkl (semente 0),16,2,1
+X07_folhas_conflitos_forma,2026-11-24,Opus (exploração),Folhas conflitos_0/1 (23 pares entre classes),conflitos.pkl,44,5,4
+X08_folhas_conflitos_cor,2026-11-24,Opus (exploração),Folhas conflitos_cor_0/1 (24 pares entre classes por cor),conflitos_cor.pkl,40,3,3
+X09_grades_conflitos_vizinhos,2026-11-24,Opus (exploração),Grades dos 3 conflitos confirmados com vizinhos de sequência,comandos registrados na sessão c3a0bca1,18,1,1
+X10_grupos_grandes,2026-11-24,Opus (exploração),grupo_grande_0 (11) e grupo_grande_2 (7); o grupo_grande_1 não foi aberto,saída registrada na sessão c3a0bca1,18,0,0
+X11_resolucao_128,2026-11-25,Opus,Verificação 400 × 128 px (15 imagens de treino),rev/t_resolucao.py (semente 42),15,0,0
+X12_nao_quadradas_d040,2026-11-25,Opus,Folhas de D-040 (não quadradas de treino/validação),comandos registrados na sessão 580c75f4,32,0,0
+X13_codex_adjacent,2026-11-24,Codex (auditoria),Folha adjacent.jpg (18 pares consecutivos de maior similaridade),sessão Codex 01a20fab-ae78-7372-b958-72676b75b157,36,4,0
+UNIAO,,,União sem repetições,,562,77,42

@@ -25,6 +25,12 @@ dados/cache/
 modelos/*.keras
 modelos/*.h5
 
+# Execução remota (Colab): pacotes gerados por `python -m src.execucao empacotar` (código + imagens do CCMT)
+# e pastas de execução com checkpoints e backups. Os resumos leves importados ficam em resultados/benchmark/.
+colab/pacotes/
+resultados/execucoes/
+*.weights.h5
+
 # Configurações locais de ferramentas e segredos
 .claude/settings.local.json
 .env

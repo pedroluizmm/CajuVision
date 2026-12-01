@@ -171,7 +171,7 @@ selecao:
   desempate: ["menor_f1_por_classe", "estabilidade_da_curva", "lacuna_treino_validacao", "custo_computacional"]
 
 avaliacao:
-  teste_liberado: false   # trava do teste (R-07): só muda na abertura única, com data e commit registrados
+  teste_liberado: true   # trava do teste (R-07): só muda na abertura única, com data e commit registrados
   # Imagens do teste oficial exibidas a pessoas ou agentes durante a EDA e as auditorias (lista congelada em
   # 2026-11-26; D-042). Avaliação principal: teste inteiro; sensibilidade: teste sem estas imagens. Nenhuma das duas
   # escolhe ou reajusta modelos. Nenhuma predição no teste foi feita até a abertura única (R-07).

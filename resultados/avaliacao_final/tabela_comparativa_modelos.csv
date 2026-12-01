@@ -1,0 +1,5 @@
+id,modelo,pesos,params,tempo_treino_min,latencia_ms_img,val_f1_macro,teste_f1_940,teste_acc_940,teste_f1_898
+m1,M1 — CNN baseline,treinamento/pesos/m1/fase_unica/melhor.weights.h5,1072549,0.96,1.17,0.8214,0.8095,0.8021,0.8092
+m2,M2 — CNN regularizada,treinamento/pesos/m2/fase_unica/melhor.weights.h5,1072549,1.95,1.25,0.8993,0.893,0.884,0.8913
+m3a,M3A — EfficientNetV2-S,treinamento/pesos/m3a/fase2_ajuste/melhor.weights.h5,20337765,32.0,61.09,0.9604,0.9753,0.9713,0.9749
+m3b,M3B — ConvNeXt Tiny,treinamento/pesos/m3b/fase2_ajuste/melhor.weights.h5,27823973,80.33,340.98,0.9555,0.9594,0.9543,0.9594

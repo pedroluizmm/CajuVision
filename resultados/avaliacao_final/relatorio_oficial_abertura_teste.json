@@ -1,0 +1,64 @@
+{
+  "data_utc": "2026-12-01T14:08:34.379037+00:00",
+  "lider_val": "m3a",
+  "segundo_val": "m3b",
+  "bootstrap": {
+    "diferenca": 0.004861248822576214,
+    "ic_inferior": -0.004704380764838293,
+    "ic_superior": 0.015376945344643294,
+    "reamostragens": 2000,
+    "grupos": 834,
+    "nivel": 0.95
+  },
+  "significativo_95": false,
+  "modelos": [
+    {
+      "id": "m1",
+      "modelo": "M1 — CNN baseline",
+      "pesos": "treinamento/pesos/m1/fase_unica/melhor.weights.h5",
+      "params": 1072549,
+      "tempo_treino_min": 0.96,
+      "latencia_ms_img": 1.17,
+      "val_f1_macro": 0.8214,
+      "teste_f1_940": 0.8095,
+      "teste_acc_940": 0.8021,
+      "teste_f1_898": 0.8092
+    },
+    {
+      "id": "m2",
+      "modelo": "M2 — CNN regularizada",
+      "pesos": "treinamento/pesos/m2/fase_unica/melhor.weights.h5",
+      "params": 1072549,
+      "tempo_treino_min": 1.95,
+      "latencia_ms_img": 1.25,
+      "val_f1_macro": 0.8993,
+      "teste_f1_940": 0.893,
+      "teste_acc_940": 0.884,
+      "teste_f1_898": 0.8913
+    },
+    {
+      "id": "m3a",
+      "modelo": "M3A — EfficientNetV2-S",
+      "pesos": "treinamento/pesos/m3a/fase2_ajuste/melhor.weights.h5",
+      "params": 20337765,
+      "tempo_treino_min": 32.0,
+      "latencia_ms_img": 61.09,
+      "val_f1_macro": 0.9604,
+      "teste_f1_940": 0.9753,
+      "teste_acc_940": 0.9713,
+      "teste_f1_898": 0.9749
+    },
+    {
+      "id": "m3b",
+      "modelo": "M3B — ConvNeXt Tiny",
+      "pesos": "treinamento/pesos/m3b/fase2_ajuste/melhor.weights.h5",
+      "params": 27823973,
+      "tempo_treino_min": 80.33,
+      "latencia_ms_img": 340.98,
+      "val_f1_macro": 0.9555,
+      "teste_f1_940": 0.9594,
+      "teste_acc_940": 0.9543,
+      "teste_f1_898": 0.9594
+    }
+  ]
+}

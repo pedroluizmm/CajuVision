@@ -99,7 +99,7 @@ auditoria:
 treinamento:
   # Protocolo da Fase 3 (docs/METHODOLOGY.md D-043 a D-046). Os valores de épocas, paciência e taxas são a
   # configuração INICIAL; a proposta para o treino definitivo fica na METHODOLOGY §8 e depende de autorização.
-  treino_definitivo_autorizado: false   # só o responsável muda isto; o notebook recusa EXECUCAO="treino" com false
+  treino_definitivo_autorizado: true   # só o responsável muda isto; o notebook recusa EXECUCAO="treino" com false
   lote: 32
   precisao_gpu: "mixed_float16"         # em CPU, sempre float32; conferida no benchmark (perda finita, comparação float32)
   perda: "sparse_categorical_crossentropy"
@@ -113,26 +113,26 @@ treinamento:
     m1:
       nome: "M1 — CNN baseline"
       resolucao: 128
-      fase_unica: {taxa: 0.001, epocas_max: 30, paciencia: 5}
+      fase_unica: {taxa: 0.001, epocas_max: 50, paciencia: 7}
     m2:
       nome: "M2 — CNN regularizada"
       resolucao: 128
       dropout: 0.2
-      fase_unica: {taxa: 0.001, epocas_max: 30, paciencia: 5}
+      fase_unica: {taxa: 0.001, epocas_max: 50, paciencia: 7}
     m3a:
       nome: "M3A — EfficientNetV2-S"
       arquitetura: "EfficientNetV2S"
       resolucao: 224                    # comum aos M3; tamanho padrão do Keras para a EfficientNetV2-S: 384 px
       dropout: 0.2
-      fase_extracao: {taxa: 0.001, epocas_max: 15, paciencia: 5}
-      fase_ajuste: {taxa: 0.00001, epocas_max: 20, paciencia: 5, primeira_camada: "block6"}
+      fase_extracao: {taxa: 0.001, epocas_max: 20, paciencia: 5}
+      fase_ajuste: {taxa: 0.00001, epocas_max: 30, paciencia: 7, primeira_camada: "block6"}
     m3b:
       nome: "M3B — ConvNeXt Tiny"
       arquitetura: "ConvNeXtTiny"
       resolucao: 224                    # tamanho padrão do Keras para a ConvNeXt Tiny (ImageNet-1k)
       dropout: 0.2
-      fase_extracao: {taxa: 0.001, epocas_max: 15, paciencia: 5}
-      fase_ajuste: {taxa: 0.00001, epocas_max: 20, paciencia: 5, primeira_camada: "convnext_tiny_downsampling_block_2"}
+      fase_extracao: {taxa: 0.001, epocas_max: 20, paciencia: 5}
+      fase_ajuste: {taxa: 0.00001, epocas_max: 30, paciencia: 7, primeira_camada: "convnext_tiny_downsampling_block_2"}
   pesos_pre_treinados:                  # pesos oficiais do Keras Applications (baixados em tempo de execução; não redistribuídos)
     EfficientNetV2S:
       arquivo: "efficientnetv2-s_notop.h5"

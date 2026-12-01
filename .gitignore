@@ -34,3 +34,9 @@ resultados/execucoes/
 # Configurações locais de ferramentas e segredos
 .claude/settings.local.json
 .env
+
+# Artefatos pesados locais
+treinamento/
+*.zip
+*.h5
+*.keras

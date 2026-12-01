@@ -1,0 +1,43 @@
+{
+ "registrado_em": "2026-11-30T23:20:36+00:00",
+ "plataforma": "colab",
+ "sistema": "Linux-6.6.159+-x86_64-with-glibc2.39",
+ "processador": "x86_64",
+ "cpus_logicas": 2,
+ "ram": {
+  "total_mb": 12975.51171875,
+  "disponivel_mb": 10467.93359375,
+  "processo_mb": 1406.73828125
+ },
+ "disco": {
+  "total_gb": 112.6365966796875,
+  "livre_gb": 110.8070297241211,
+  "caminho": "/content/CajuVision"
+ },
+ "python": "3.13.16",
+ "tensorflow": "2.21.0",
+ "keras": "3.13.2",
+ "numpy": "2.4.6",
+ "cuda_compilado": "12.5.1",
+ "cudnn_compilado": "9",
+ "gpus_tensorflow": [
+  {
+   "dispositivo": "/physical_device:GPU:0",
+   "nome": "Tesla T4",
+   "capacidade_computacional": [
+    7,
+    5
+   ]
+  }
+ ],
+ "gpus_nvidia_smi": [
+  {
+   "nome": "Tesla T4",
+   "vram_total_mb": 15360.0,
+   "vram_usada_mb": 361.0,
+   "driver": "580.82.07",
+   "capacidade_computacional": "7.5"
+  }
+ ],
+ "politica_precisao": "float32"
+}

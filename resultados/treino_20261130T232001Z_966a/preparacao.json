@@ -1,0 +1,62 @@
+{
+ "medidas_s": {
+  "sincronizar_drive_s": 4.096293799999785,
+  "sincronizar_cache_local_s": 4.838136879999638,
+  "extracao_s": 1.738759631999983,
+  "verificacao_imagens_s": 2.864064736999808
+ },
+ "ambiente_sonda": {
+  "python": "3.13.16",
+  "tensorflow": "2.21.0",
+  "keras": "3.13.2",
+  "numpy": "2.4.6",
+  "cuda": "12.5.1",
+  "cudnn": "9",
+  "gpus": [
+   {
+    "compute_capability": [
+     7,
+     5
+    ],
+    "device_name": "Tesla T4"
+   }
+  ]
+ },
+ "registro_pacotes": {
+  "criado_em": "2026-11-30T22:34:40+00:00",
+  "manifesto_sha256": "f8d7c94fdfeaabda8ae471548b1949d28c4dac2262079e8f63c5b2d5d2ef6929",
+  "imagens_incluidas": 6540,
+  "imagens_reaproveitadas": false,
+  "commit_base": "a1ddaaa894ad7d874fcc81b10e168b3714c0e6d1",
+  "alteracoes_nao_commitadas": 2,
+  "pacotes": {
+   "codigo": {
+    "arquivo": "CajuVision_codigo.zip",
+    "bytes": 13971866,
+    "sha256": "dd4d222cecf8a0ac090a3e3e29fdf61aa8fdeaf7dc8b65ff6f4f9a1ba6ca527b",
+    "membros": 47
+   },
+   "imagens": {
+    "arquivo": "CajuVision_imagens.zip",
+    "bytes": 395673958,
+    "sha256": "f0479e4274072f78c39cca220fab84be35470910d02196d5bddf5e95eea971bc",
+    "membros": 6540
+   }
+  },
+  "licenca_imagens": "CCMT, Mensah et al. (2023), Mendeley Data v1, DOI 10.17632/bwh3zbpkpv.1, CC BY 4.0; uso no projeto acadêmico, sem redistribuição pública (docs/THIRD_PARTY_NOTICES.md)"
+ },
+ "origem_pacotes": "/content/pacotes_20261130T223440",
+ "retomada": false,
+ "versoes": {
+  "divergentes": [
+   {
+    "pacote": "numpy",
+    "projeto": "2.1.3",
+    "instalada": "2.4.6"
+   }
+  ],
+  "criticas": []
+ },
+ "registros_preservados": [],
+ "benchmark_reduzido": false
+}

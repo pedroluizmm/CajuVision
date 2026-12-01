@@ -1,0 +1,22 @@
+{
+ "descricao": {},
+ "retomadas": 0,
+ "concluida": true,
+ "epocas_concluidas": 20,
+ "parada": {
+  "espera": 4,
+  "melhor": 0.9376289248466492,
+  "melhor_epoca": 15
+ },
+ "checkpoint_melhor": 0.9376289248466492,
+ "ultima_epoca": {
+  "acuracia": 0.9365388751029968,
+  "f1_macro": 0.9458524584770203,
+  "loss": 0.15972721576690674,
+  "val_acuracia": 0.9287894368171692,
+  "val_f1_macro": 0.9361551403999329,
+  "val_loss": 0.22440095245838165
+ },
+ "atualizado_em": "2026-12-01T00:17:13+00:00",
+ "parada_antecipada": false
+}
